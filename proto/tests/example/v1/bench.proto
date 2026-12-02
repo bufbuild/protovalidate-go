@@ -197,3 +197,42 @@ message BenchPattern {
     (gofakeit.generate).tag = "value"
   ];
 }
+
+message BenchOneof {
+  repeated BenchOneofValue values = 1 [(gofakeit.generate).repeated.range = {
+    min: 16
+    max: 16
+  }];
+}
+
+message BenchOneofValue {
+  oneof kind {
+    string string_value = 1 [(buf.validate.field).string.min_len = 1];
+    bytes bytes_value = 2 [(buf.validate.field).bytes.max_len = 64];
+    int32 int32_value = 3 [
+      (buf.validate.field).int32.gt = 0,
+      (gofakeit.generate).tag = "{number:1,100}"
+    ];
+    int64 int64_value = 4 [
+      (buf.validate.field).int64.gt = 0,
+      (gofakeit.generate).tag = "{number:1,100}"
+    ];
+    uint32 uint32_value = 5 [
+      (buf.validate.field).uint32.lte = 1000,
+      (gofakeit.generate).tag = "{number:1,100}"
+    ];
+    uint64 uint64_value = 6 [
+      (buf.validate.field).uint64.lte = 1000,
+      (gofakeit.generate).tag = "{number:1,100}"
+    ];
+    sint32 sint32_value = 7 [
+      (buf.validate.field).sint32.gte = 0,
+      (gofakeit.generate).tag = "{number:1,100}"
+    ];
+    double double_value = 8 [(buf.validate.field).double.finite = true];
+    float float_value = 9 [(buf.validate.field).float.finite = true];
+    BenchEnum enum_value = 10 [(buf.validate.field).enum.defined_only = true];
+    BenchScalar message_value = 11;
+    BenchOneofValue nested_value = 12;
+  }
+}
