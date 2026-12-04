@@ -1135,6 +1135,639 @@ func (b0 BenchPattern_builder) Build() *BenchPattern {
 	return m0
 }
 
+type BenchOneof struct {
+	state             protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Values *[]*BenchOneofValue    `protobuf:"bytes,1,rep,name=values,proto3"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *BenchOneof) Reset() {
+	*x = BenchOneof{}
+	mi := &file_tests_example_v1_bench_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BenchOneof) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BenchOneof) ProtoMessage() {}
+
+func (x *BenchOneof) ProtoReflect() protoreflect.Message {
+	mi := &file_tests_example_v1_bench_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *BenchOneof) GetValues() []*BenchOneofValue {
+	if x != nil {
+		if x.xxx_hidden_Values != nil {
+			return *x.xxx_hidden_Values
+		}
+	}
+	return nil
+}
+
+func (x *BenchOneof) SetValues(v []*BenchOneofValue) {
+	x.xxx_hidden_Values = &v
+}
+
+type BenchOneof_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Values []*BenchOneofValue
+}
+
+func (b0 BenchOneof_builder) Build() *BenchOneof {
+	m0 := &BenchOneof{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Values = &b.Values
+	return m0
+}
+
+type BenchOneofValue struct {
+	state           protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Kind isBenchOneofValue_Kind `protobuf_oneof:"kind"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *BenchOneofValue) Reset() {
+	*x = BenchOneofValue{}
+	mi := &file_tests_example_v1_bench_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BenchOneofValue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BenchOneofValue) ProtoMessage() {}
+
+func (x *BenchOneofValue) ProtoReflect() protoreflect.Message {
+	mi := &file_tests_example_v1_bench_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *BenchOneofValue) GetStringValue() string {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_StringValue); ok {
+			return x.StringValue
+		}
+	}
+	return ""
+}
+
+func (x *BenchOneofValue) GetBytesValue() []byte {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_BytesValue); ok {
+			return x.BytesValue
+		}
+	}
+	return nil
+}
+
+func (x *BenchOneofValue) GetInt32Value() int32 {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_Int32Value); ok {
+			return x.Int32Value
+		}
+	}
+	return 0
+}
+
+func (x *BenchOneofValue) GetInt64Value() int64 {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_Int64Value); ok {
+			return x.Int64Value
+		}
+	}
+	return 0
+}
+
+func (x *BenchOneofValue) GetUint32Value() uint32 {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_Uint32Value); ok {
+			return x.Uint32Value
+		}
+	}
+	return 0
+}
+
+func (x *BenchOneofValue) GetUint64Value() uint64 {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_Uint64Value); ok {
+			return x.Uint64Value
+		}
+	}
+	return 0
+}
+
+func (x *BenchOneofValue) GetSint32Value() int32 {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_Sint32Value); ok {
+			return x.Sint32Value
+		}
+	}
+	return 0
+}
+
+func (x *BenchOneofValue) GetDoubleValue() float64 {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_DoubleValue); ok {
+			return x.DoubleValue
+		}
+	}
+	return 0
+}
+
+func (x *BenchOneofValue) GetFloatValue() float32 {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_FloatValue); ok {
+			return x.FloatValue
+		}
+	}
+	return 0
+}
+
+func (x *BenchOneofValue) GetEnumValue() BenchEnum {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_EnumValue); ok {
+			return x.EnumValue
+		}
+	}
+	return BenchEnum_BENCH_ENUM_UNSPECIFIED
+}
+
+func (x *BenchOneofValue) GetMessageValue() *BenchScalar {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_MessageValue); ok {
+			return x.MessageValue
+		}
+	}
+	return nil
+}
+
+func (x *BenchOneofValue) GetNestedValue() *BenchOneofValue {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*benchOneofValue_NestedValue); ok {
+			return x.NestedValue
+		}
+	}
+	return nil
+}
+
+func (x *BenchOneofValue) SetStringValue(v string) {
+	x.xxx_hidden_Kind = &benchOneofValue_StringValue{v}
+}
+
+func (x *BenchOneofValue) SetBytesValue(v []byte) {
+	if v == nil {
+		v = []byte{}
+	}
+	x.xxx_hidden_Kind = &benchOneofValue_BytesValue{v}
+}
+
+func (x *BenchOneofValue) SetInt32Value(v int32) {
+	x.xxx_hidden_Kind = &benchOneofValue_Int32Value{v}
+}
+
+func (x *BenchOneofValue) SetInt64Value(v int64) {
+	x.xxx_hidden_Kind = &benchOneofValue_Int64Value{v}
+}
+
+func (x *BenchOneofValue) SetUint32Value(v uint32) {
+	x.xxx_hidden_Kind = &benchOneofValue_Uint32Value{v}
+}
+
+func (x *BenchOneofValue) SetUint64Value(v uint64) {
+	x.xxx_hidden_Kind = &benchOneofValue_Uint64Value{v}
+}
+
+func (x *BenchOneofValue) SetSint32Value(v int32) {
+	x.xxx_hidden_Kind = &benchOneofValue_Sint32Value{v}
+}
+
+func (x *BenchOneofValue) SetDoubleValue(v float64) {
+	x.xxx_hidden_Kind = &benchOneofValue_DoubleValue{v}
+}
+
+func (x *BenchOneofValue) SetFloatValue(v float32) {
+	x.xxx_hidden_Kind = &benchOneofValue_FloatValue{v}
+}
+
+func (x *BenchOneofValue) SetEnumValue(v BenchEnum) {
+	x.xxx_hidden_Kind = &benchOneofValue_EnumValue{v}
+}
+
+func (x *BenchOneofValue) SetMessageValue(v *BenchScalar) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &benchOneofValue_MessageValue{v}
+}
+
+func (x *BenchOneofValue) SetNestedValue(v *BenchOneofValue) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &benchOneofValue_NestedValue{v}
+}
+
+func (x *BenchOneofValue) HasKind() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Kind != nil
+}
+
+func (x *BenchOneofValue) HasStringValue() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_StringValue)
+	return ok
+}
+
+func (x *BenchOneofValue) HasBytesValue() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_BytesValue)
+	return ok
+}
+
+func (x *BenchOneofValue) HasInt32Value() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_Int32Value)
+	return ok
+}
+
+func (x *BenchOneofValue) HasInt64Value() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_Int64Value)
+	return ok
+}
+
+func (x *BenchOneofValue) HasUint32Value() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_Uint32Value)
+	return ok
+}
+
+func (x *BenchOneofValue) HasUint64Value() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_Uint64Value)
+	return ok
+}
+
+func (x *BenchOneofValue) HasSint32Value() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_Sint32Value)
+	return ok
+}
+
+func (x *BenchOneofValue) HasDoubleValue() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_DoubleValue)
+	return ok
+}
+
+func (x *BenchOneofValue) HasFloatValue() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_FloatValue)
+	return ok
+}
+
+func (x *BenchOneofValue) HasEnumValue() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_EnumValue)
+	return ok
+}
+
+func (x *BenchOneofValue) HasMessageValue() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_MessageValue)
+	return ok
+}
+
+func (x *BenchOneofValue) HasNestedValue() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*benchOneofValue_NestedValue)
+	return ok
+}
+
+func (x *BenchOneofValue) ClearKind() {
+	x.xxx_hidden_Kind = nil
+}
+
+func (x *BenchOneofValue) ClearStringValue() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_StringValue); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearBytesValue() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_BytesValue); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearInt32Value() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_Int32Value); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearInt64Value() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_Int64Value); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearUint32Value() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_Uint32Value); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearUint64Value() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_Uint64Value); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearSint32Value() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_Sint32Value); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearDoubleValue() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_DoubleValue); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearFloatValue() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_FloatValue); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearEnumValue() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_EnumValue); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearMessageValue() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_MessageValue); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *BenchOneofValue) ClearNestedValue() {
+	if _, ok := x.xxx_hidden_Kind.(*benchOneofValue_NestedValue); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+const BenchOneofValue_Kind_not_set_case case_BenchOneofValue_Kind = 0
+const BenchOneofValue_StringValue_case case_BenchOneofValue_Kind = 1
+const BenchOneofValue_BytesValue_case case_BenchOneofValue_Kind = 2
+const BenchOneofValue_Int32Value_case case_BenchOneofValue_Kind = 3
+const BenchOneofValue_Int64Value_case case_BenchOneofValue_Kind = 4
+const BenchOneofValue_Uint32Value_case case_BenchOneofValue_Kind = 5
+const BenchOneofValue_Uint64Value_case case_BenchOneofValue_Kind = 6
+const BenchOneofValue_Sint32Value_case case_BenchOneofValue_Kind = 7
+const BenchOneofValue_DoubleValue_case case_BenchOneofValue_Kind = 8
+const BenchOneofValue_FloatValue_case case_BenchOneofValue_Kind = 9
+const BenchOneofValue_EnumValue_case case_BenchOneofValue_Kind = 10
+const BenchOneofValue_MessageValue_case case_BenchOneofValue_Kind = 11
+const BenchOneofValue_NestedValue_case case_BenchOneofValue_Kind = 12
+
+func (x *BenchOneofValue) WhichKind() case_BenchOneofValue_Kind {
+	if x == nil {
+		return BenchOneofValue_Kind_not_set_case
+	}
+	switch x.xxx_hidden_Kind.(type) {
+	case *benchOneofValue_StringValue:
+		return BenchOneofValue_StringValue_case
+	case *benchOneofValue_BytesValue:
+		return BenchOneofValue_BytesValue_case
+	case *benchOneofValue_Int32Value:
+		return BenchOneofValue_Int32Value_case
+	case *benchOneofValue_Int64Value:
+		return BenchOneofValue_Int64Value_case
+	case *benchOneofValue_Uint32Value:
+		return BenchOneofValue_Uint32Value_case
+	case *benchOneofValue_Uint64Value:
+		return BenchOneofValue_Uint64Value_case
+	case *benchOneofValue_Sint32Value:
+		return BenchOneofValue_Sint32Value_case
+	case *benchOneofValue_DoubleValue:
+		return BenchOneofValue_DoubleValue_case
+	case *benchOneofValue_FloatValue:
+		return BenchOneofValue_FloatValue_case
+	case *benchOneofValue_EnumValue:
+		return BenchOneofValue_EnumValue_case
+	case *benchOneofValue_MessageValue:
+		return BenchOneofValue_MessageValue_case
+	case *benchOneofValue_NestedValue:
+		return BenchOneofValue_NestedValue_case
+	default:
+		return BenchOneofValue_Kind_not_set_case
+	}
+}
+
+type BenchOneofValue_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Fields of oneof xxx_hidden_Kind:
+	StringValue  *string
+	BytesValue   []byte
+	Int32Value   *int32
+	Int64Value   *int64
+	Uint32Value  *uint32
+	Uint64Value  *uint64
+	Sint32Value  *int32
+	DoubleValue  *float64
+	FloatValue   *float32
+	EnumValue    *BenchEnum
+	MessageValue *BenchScalar
+	NestedValue  *BenchOneofValue
+	// -- end of xxx_hidden_Kind
+}
+
+func (b0 BenchOneofValue_builder) Build() *BenchOneofValue {
+	m0 := &BenchOneofValue{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.StringValue != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_StringValue{*b.StringValue}
+	}
+	if b.BytesValue != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_BytesValue{b.BytesValue}
+	}
+	if b.Int32Value != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_Int32Value{*b.Int32Value}
+	}
+	if b.Int64Value != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_Int64Value{*b.Int64Value}
+	}
+	if b.Uint32Value != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_Uint32Value{*b.Uint32Value}
+	}
+	if b.Uint64Value != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_Uint64Value{*b.Uint64Value}
+	}
+	if b.Sint32Value != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_Sint32Value{*b.Sint32Value}
+	}
+	if b.DoubleValue != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_DoubleValue{*b.DoubleValue}
+	}
+	if b.FloatValue != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_FloatValue{*b.FloatValue}
+	}
+	if b.EnumValue != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_EnumValue{*b.EnumValue}
+	}
+	if b.MessageValue != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_MessageValue{b.MessageValue}
+	}
+	if b.NestedValue != nil {
+		x.xxx_hidden_Kind = &benchOneofValue_NestedValue{b.NestedValue}
+	}
+	return m0
+}
+
+type case_BenchOneofValue_Kind protoreflect.FieldNumber
+
+func (x case_BenchOneofValue_Kind) String() string {
+	md := file_tests_example_v1_bench_proto_msgTypes[9].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isBenchOneofValue_Kind interface {
+	isBenchOneofValue_Kind()
+}
+
+type benchOneofValue_StringValue struct {
+	StringValue string `protobuf:"bytes,1,opt,name=string_value,json=stringValue,proto3,oneof"`
+}
+
+type benchOneofValue_BytesValue struct {
+	BytesValue []byte `protobuf:"bytes,2,opt,name=bytes_value,json=bytesValue,proto3,oneof"`
+}
+
+type benchOneofValue_Int32Value struct {
+	Int32Value int32 `protobuf:"varint,3,opt,name=int32_value,json=int32Value,proto3,oneof"`
+}
+
+type benchOneofValue_Int64Value struct {
+	Int64Value int64 `protobuf:"varint,4,opt,name=int64_value,json=int64Value,proto3,oneof"`
+}
+
+type benchOneofValue_Uint32Value struct {
+	Uint32Value uint32 `protobuf:"varint,5,opt,name=uint32_value,json=uint32Value,proto3,oneof"`
+}
+
+type benchOneofValue_Uint64Value struct {
+	Uint64Value uint64 `protobuf:"varint,6,opt,name=uint64_value,json=uint64Value,proto3,oneof"`
+}
+
+type benchOneofValue_Sint32Value struct {
+	Sint32Value int32 `protobuf:"zigzag32,7,opt,name=sint32_value,json=sint32Value,proto3,oneof"`
+}
+
+type benchOneofValue_DoubleValue struct {
+	DoubleValue float64 `protobuf:"fixed64,8,opt,name=double_value,json=doubleValue,proto3,oneof"`
+}
+
+type benchOneofValue_FloatValue struct {
+	FloatValue float32 `protobuf:"fixed32,9,opt,name=float_value,json=floatValue,proto3,oneof"`
+}
+
+type benchOneofValue_EnumValue struct {
+	EnumValue BenchEnum `protobuf:"varint,10,opt,name=enum_value,json=enumValue,proto3,enum=tests.example.v1.BenchEnum,oneof"`
+}
+
+type benchOneofValue_MessageValue struct {
+	MessageValue *BenchScalar `protobuf:"bytes,11,opt,name=message_value,json=messageValue,proto3,oneof"`
+}
+
+type benchOneofValue_NestedValue struct {
+	NestedValue *BenchOneofValue `protobuf:"bytes,12,opt,name=nested_value,json=nestedValue,proto3,oneof"`
+}
+
+func (*benchOneofValue_StringValue) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_BytesValue) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_Int32Value) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_Int64Value) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_Uint32Value) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_Uint64Value) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_Sint32Value) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_DoubleValue) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_FloatValue) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_EnumValue) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_MessageValue) isBenchOneofValue_Kind() {}
+
+func (*benchOneofValue_NestedValue) isBenchOneofValue_Kind() {}
+
 var File_tests_example_v1_bench_proto protoreflect.FileDescriptor
 
 const file_tests_example_v1_bench_proto_rawDesc = "" +
@@ -1221,7 +1854,31 @@ const file_tests_example_v1_bench_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\v2\x1d.tests.example.v1.BenchScalarR\x05value:\x028\x01B\b\n" +
 	"\x06choice\"R\n" +
 	"\fBenchPattern\x12B\n" +
-	"\x03val\x18\x01 \x01(\tB0\xbaH\"r 2\x1e^[a-z][a-z0-9_]{1,62}[a-z0-9]$\xca\xe66\a\x12\x05valueR\x03val*O\n" +
+	"\x03val\x18\x01 \x01(\tB0\xbaH\"r 2\x1e^[a-z][a-z0-9_]{1,62}[a-z0-9]$\xca\xe66\a\x12\x05valueR\x03val\"U\n" +
+	"\n" +
+	"BenchOneof\x12G\n" +
+	"\x06values\x18\x01 \x03(\v2!.tests.example.v1.BenchOneofValueB\f\xca\xe66\b\"\x062\x04\b\x10\x10\x10R\x06values\"\xeb\x05\n" +
+	"\x0fBenchOneofValue\x12,\n" +
+	"\fstring_value\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01H\x00R\vstringValue\x12*\n" +
+	"\vbytes_value\x18\x02 \x01(\fB\a\xbaH\x04z\x02\x18@H\x00R\n" +
+	"bytesValue\x12>\n" +
+	"\vint32_value\x18\x03 \x01(\x05B\x1b\xbaH\x04\x1a\x02 \x00\xca\xe66\x10\x12\x0e{number:1,100}H\x00R\n" +
+	"int32Value\x12>\n" +
+	"\vint64_value\x18\x04 \x01(\x03B\x1b\xbaH\x04\"\x02 \x00\xca\xe66\x10\x12\x0e{number:1,100}H\x00R\n" +
+	"int64Value\x12A\n" +
+	"\fuint32_value\x18\x05 \x01(\rB\x1c\xbaH\x05*\x03\x18\xe8\a\xca\xe66\x10\x12\x0e{number:1,100}H\x00R\vuint32Value\x12A\n" +
+	"\fuint64_value\x18\x06 \x01(\x04B\x1c\xbaH\x052\x03\x18\xe8\a\xca\xe66\x10\x12\x0e{number:1,100}H\x00R\vuint64Value\x12@\n" +
+	"\fsint32_value\x18\a \x01(\x11B\x1b\xbaH\x04:\x02(\x00\xca\xe66\x10\x12\x0e{number:1,100}H\x00R\vsint32Value\x12,\n" +
+	"\fdouble_value\x18\b \x01(\x01B\a\xbaH\x04\x12\x02@\x01H\x00R\vdoubleValue\x12*\n" +
+	"\vfloat_value\x18\t \x01(\x02B\a\xbaH\x04\n" +
+	"\x02@\x01H\x00R\n" +
+	"floatValue\x12F\n" +
+	"\n" +
+	"enum_value\x18\n" +
+	" \x01(\x0e2\x1b.tests.example.v1.BenchEnumB\b\xbaH\x05\x82\x01\x02\x10\x01H\x00R\tenumValue\x12D\n" +
+	"\rmessage_value\x18\v \x01(\v2\x1d.tests.example.v1.BenchScalarH\x00R\fmessageValue\x12F\n" +
+	"\fnested_value\x18\f \x01(\v2!.tests.example.v1.BenchOneofValueH\x00R\vnestedValueB\x06\n" +
+	"\x04kind*O\n" +
 	"\tBenchEnum\x12\x1a\n" +
 	"\x16BENCH_ENUM_UNSPECIFIED\x10\x00\x12\x12\n" +
 	"\x0eBENCH_ENUM_ONE\x10\x01\x12\x12\n" +
@@ -1230,7 +1887,7 @@ const file_tests_example_v1_bench_proto_rawDesc = "" +
 	"BenchProtoP\x01ZBbuf.build/go/protovalidate/internal/gen/tests/example/v1;examplev1\xa2\x02\x03TEX\xaa\x02\x10Tests.Example.V1\xca\x02\x10Tests\\Example\\V1\xe2\x02\x1cTests\\Example\\V1\\GPBMetadata\xea\x02\x12Tests::Example::V1b\x06proto3"
 
 var file_tests_example_v1_bench_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_tests_example_v1_bench_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_tests_example_v1_bench_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_tests_example_v1_bench_proto_goTypes = []any{
 	(BenchEnum)(0),                    // 0: tests.example.v1.BenchEnum
 	(*BenchScalar)(nil),               // 1: tests.example.v1.BenchScalar
@@ -1241,35 +1898,41 @@ var file_tests_example_v1_bench_proto_goTypes = []any{
 	(*BenchMap)(nil),                  // 6: tests.example.v1.BenchMap
 	(*BenchComplexSchema)(nil),        // 7: tests.example.v1.BenchComplexSchema
 	(*BenchPattern)(nil),              // 8: tests.example.v1.BenchPattern
-	nil,                               // 9: tests.example.v1.BenchMap.EntriesEntry
-	nil,                               // 10: tests.example.v1.BenchComplexSchema.MapStrStrEntry
-	nil,                               // 11: tests.example.v1.BenchComplexSchema.MapI32I64Entry
-	nil,                               // 12: tests.example.v1.BenchComplexSchema.MapU64BoolEntry
-	nil,                               // 13: tests.example.v1.BenchComplexSchema.MapStrBytesEntry
-	nil,                               // 14: tests.example.v1.BenchComplexSchema.MapStrMsgEntry
-	nil,                               // 15: tests.example.v1.BenchComplexSchema.MapI64MsgEntry
+	(*BenchOneof)(nil),                // 9: tests.example.v1.BenchOneof
+	(*BenchOneofValue)(nil),           // 10: tests.example.v1.BenchOneofValue
+	nil,                               // 11: tests.example.v1.BenchMap.EntriesEntry
+	nil,                               // 12: tests.example.v1.BenchComplexSchema.MapStrStrEntry
+	nil,                               // 13: tests.example.v1.BenchComplexSchema.MapI32I64Entry
+	nil,                               // 14: tests.example.v1.BenchComplexSchema.MapU64BoolEntry
+	nil,                               // 15: tests.example.v1.BenchComplexSchema.MapStrBytesEntry
+	nil,                               // 16: tests.example.v1.BenchComplexSchema.MapStrMsgEntry
+	nil,                               // 17: tests.example.v1.BenchComplexSchema.MapI64MsgEntry
 }
 var file_tests_example_v1_bench_proto_depIdxs = []int32{
 	1,  // 0: tests.example.v1.BenchRepeatedMessage.x:type_name -> tests.example.v1.BenchScalar
-	9,  // 1: tests.example.v1.BenchMap.entries:type_name -> tests.example.v1.BenchMap.EntriesEntry
+	11, // 1: tests.example.v1.BenchMap.entries:type_name -> tests.example.v1.BenchMap.EntriesEntry
 	1,  // 2: tests.example.v1.BenchComplexSchema.nested:type_name -> tests.example.v1.BenchScalar
 	7,  // 3: tests.example.v1.BenchComplexSchema.self_ref:type_name -> tests.example.v1.BenchComplexSchema
 	1,  // 4: tests.example.v1.BenchComplexSchema.rep_msg:type_name -> tests.example.v1.BenchScalar
-	10, // 5: tests.example.v1.BenchComplexSchema.map_str_str:type_name -> tests.example.v1.BenchComplexSchema.MapStrStrEntry
-	11, // 6: tests.example.v1.BenchComplexSchema.map_i32_i64:type_name -> tests.example.v1.BenchComplexSchema.MapI32I64Entry
-	12, // 7: tests.example.v1.BenchComplexSchema.map_u64_bool:type_name -> tests.example.v1.BenchComplexSchema.MapU64BoolEntry
-	13, // 8: tests.example.v1.BenchComplexSchema.map_str_bytes:type_name -> tests.example.v1.BenchComplexSchema.MapStrBytesEntry
-	14, // 9: tests.example.v1.BenchComplexSchema.map_str_msg:type_name -> tests.example.v1.BenchComplexSchema.MapStrMsgEntry
-	15, // 10: tests.example.v1.BenchComplexSchema.map_i64_msg:type_name -> tests.example.v1.BenchComplexSchema.MapI64MsgEntry
+	12, // 5: tests.example.v1.BenchComplexSchema.map_str_str:type_name -> tests.example.v1.BenchComplexSchema.MapStrStrEntry
+	13, // 6: tests.example.v1.BenchComplexSchema.map_i32_i64:type_name -> tests.example.v1.BenchComplexSchema.MapI32I64Entry
+	14, // 7: tests.example.v1.BenchComplexSchema.map_u64_bool:type_name -> tests.example.v1.BenchComplexSchema.MapU64BoolEntry
+	15, // 8: tests.example.v1.BenchComplexSchema.map_str_bytes:type_name -> tests.example.v1.BenchComplexSchema.MapStrBytesEntry
+	16, // 9: tests.example.v1.BenchComplexSchema.map_str_msg:type_name -> tests.example.v1.BenchComplexSchema.MapStrMsgEntry
+	17, // 10: tests.example.v1.BenchComplexSchema.map_i64_msg:type_name -> tests.example.v1.BenchComplexSchema.MapI64MsgEntry
 	0,  // 11: tests.example.v1.BenchComplexSchema.enum_field:type_name -> tests.example.v1.BenchEnum
 	1,  // 12: tests.example.v1.BenchComplexSchema.oneof_msg:type_name -> tests.example.v1.BenchScalar
-	1,  // 13: tests.example.v1.BenchComplexSchema.MapStrMsgEntry.value:type_name -> tests.example.v1.BenchScalar
-	1,  // 14: tests.example.v1.BenchComplexSchema.MapI64MsgEntry.value:type_name -> tests.example.v1.BenchScalar
-	15, // [15:15] is the sub-list for method output_type
-	15, // [15:15] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	10, // 13: tests.example.v1.BenchOneof.values:type_name -> tests.example.v1.BenchOneofValue
+	0,  // 14: tests.example.v1.BenchOneofValue.enum_value:type_name -> tests.example.v1.BenchEnum
+	1,  // 15: tests.example.v1.BenchOneofValue.message_value:type_name -> tests.example.v1.BenchScalar
+	10, // 16: tests.example.v1.BenchOneofValue.nested_value:type_name -> tests.example.v1.BenchOneofValue
+	1,  // 17: tests.example.v1.BenchComplexSchema.MapStrMsgEntry.value:type_name -> tests.example.v1.BenchScalar
+	1,  // 18: tests.example.v1.BenchComplexSchema.MapI64MsgEntry.value:type_name -> tests.example.v1.BenchScalar
+	19, // [19:19] is the sub-list for method output_type
+	19, // [19:19] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_tests_example_v1_bench_proto_init() }
@@ -1282,13 +1945,27 @@ func file_tests_example_v1_bench_proto_init() {
 		(*benchComplexSchema_OneofI32)(nil),
 		(*benchComplexSchema_OneofMsg)(nil),
 	}
+	file_tests_example_v1_bench_proto_msgTypes[9].OneofWrappers = []any{
+		(*benchOneofValue_StringValue)(nil),
+		(*benchOneofValue_BytesValue)(nil),
+		(*benchOneofValue_Int32Value)(nil),
+		(*benchOneofValue_Int64Value)(nil),
+		(*benchOneofValue_Uint32Value)(nil),
+		(*benchOneofValue_Uint64Value)(nil),
+		(*benchOneofValue_Sint32Value)(nil),
+		(*benchOneofValue_DoubleValue)(nil),
+		(*benchOneofValue_FloatValue)(nil),
+		(*benchOneofValue_EnumValue)(nil),
+		(*benchOneofValue_MessageValue)(nil),
+		(*benchOneofValue_NestedValue)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tests_example_v1_bench_proto_rawDesc), len(file_tests_example_v1_bench_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   15,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
