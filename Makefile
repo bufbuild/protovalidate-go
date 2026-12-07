@@ -17,7 +17,7 @@ GOLANGCI_LINT_VERSION ?= v2.15.0
 # Set to use a different version of protovalidate-conformance.
 # Should be kept in sync with the version referenced in buf.yaml and
 # 'buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go' in go.mod.
-CONFORMANCE_VERSION ?= v1.2.0
+CONFORMANCE_VERSION ?= v1.3.0
 LICENSE_IGNORE := -e .github/ -e .golangci.yml -e buf.gen.yaml -e buf.yaml -e conformance/expected_failures.yaml
 BUF_VERSION := 1.75.0
 

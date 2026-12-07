@@ -949,6 +949,63 @@ func (b0 StringPatternEscapes_builder) Build() *StringPatternEscapes {
 	return m0
 }
 
+type StringPatternUnanchored struct {
+	state          protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Val string                 `protobuf:"bytes,1,opt,name=val,proto3"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *StringPatternUnanchored) Reset() {
+	*x = StringPatternUnanchored{}
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StringPatternUnanchored) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StringPatternUnanchored) ProtoMessage() {}
+
+func (x *StringPatternUnanchored) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *StringPatternUnanchored) GetVal() string {
+	if x != nil {
+		return x.xxx_hidden_Val
+	}
+	return ""
+}
+
+func (x *StringPatternUnanchored) SetVal(v string) {
+	x.xxx_hidden_Val = v
+}
+
+type StringPatternUnanchored_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Val string
+}
+
+func (b0 StringPatternUnanchored_builder) Build() *StringPatternUnanchored {
+	m0 := &StringPatternUnanchored{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Val = b.Val
+	return m0
+}
+
 type StringPrefix struct {
 	state          protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Val string                 `protobuf:"bytes,1,opt,name=val,proto3"`
@@ -958,7 +1015,7 @@ type StringPrefix struct {
 
 func (x *StringPrefix) Reset() {
 	*x = StringPrefix{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[16]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -970,7 +1027,7 @@ func (x *StringPrefix) String() string {
 func (*StringPrefix) ProtoMessage() {}
 
 func (x *StringPrefix) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[16]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1015,7 +1072,7 @@ type StringContains struct {
 
 func (x *StringContains) Reset() {
 	*x = StringContains{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[17]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1027,7 +1084,7 @@ func (x *StringContains) String() string {
 func (*StringContains) ProtoMessage() {}
 
 func (x *StringContains) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[17]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1072,7 +1129,7 @@ type StringNotContains struct {
 
 func (x *StringNotContains) Reset() {
 	*x = StringNotContains{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[18]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1084,7 +1141,7 @@ func (x *StringNotContains) String() string {
 func (*StringNotContains) ProtoMessage() {}
 
 func (x *StringNotContains) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[18]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1129,7 +1186,7 @@ type StringSuffix struct {
 
 func (x *StringSuffix) Reset() {
 	*x = StringSuffix{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[19]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1141,7 +1198,7 @@ func (x *StringSuffix) String() string {
 func (*StringSuffix) ProtoMessage() {}
 
 func (x *StringSuffix) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[19]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1186,7 +1243,7 @@ type StringEmail struct {
 
 func (x *StringEmail) Reset() {
 	*x = StringEmail{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[20]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1198,7 +1255,7 @@ func (x *StringEmail) String() string {
 func (*StringEmail) ProtoMessage() {}
 
 func (x *StringEmail) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[20]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1243,7 +1300,7 @@ type StringNotEmail struct {
 
 func (x *StringNotEmail) Reset() {
 	*x = StringNotEmail{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[21]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1255,7 +1312,7 @@ func (x *StringNotEmail) String() string {
 func (*StringNotEmail) ProtoMessage() {}
 
 func (x *StringNotEmail) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[21]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1300,7 +1357,7 @@ type StringAddress struct {
 
 func (x *StringAddress) Reset() {
 	*x = StringAddress{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[22]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1312,7 +1369,7 @@ func (x *StringAddress) String() string {
 func (*StringAddress) ProtoMessage() {}
 
 func (x *StringAddress) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[22]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1357,7 +1414,7 @@ type StringNotAddress struct {
 
 func (x *StringNotAddress) Reset() {
 	*x = StringNotAddress{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[23]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1369,7 +1426,7 @@ func (x *StringNotAddress) String() string {
 func (*StringNotAddress) ProtoMessage() {}
 
 func (x *StringNotAddress) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[23]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1414,7 +1471,7 @@ type StringHostname struct {
 
 func (x *StringHostname) Reset() {
 	*x = StringHostname{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[24]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1426,7 +1483,7 @@ func (x *StringHostname) String() string {
 func (*StringHostname) ProtoMessage() {}
 
 func (x *StringHostname) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[24]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1471,7 +1528,7 @@ type StringNotHostname struct {
 
 func (x *StringNotHostname) Reset() {
 	*x = StringNotHostname{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[25]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1483,7 +1540,7 @@ func (x *StringNotHostname) String() string {
 func (*StringNotHostname) ProtoMessage() {}
 
 func (x *StringNotHostname) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[25]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1528,7 +1585,7 @@ type StringIP struct {
 
 func (x *StringIP) Reset() {
 	*x = StringIP{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[26]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1540,7 +1597,7 @@ func (x *StringIP) String() string {
 func (*StringIP) ProtoMessage() {}
 
 func (x *StringIP) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[26]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1585,7 +1642,7 @@ type StringNotIP struct {
 
 func (x *StringNotIP) Reset() {
 	*x = StringNotIP{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[27]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1597,7 +1654,7 @@ func (x *StringNotIP) String() string {
 func (*StringNotIP) ProtoMessage() {}
 
 func (x *StringNotIP) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[27]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1642,7 +1699,7 @@ type StringIPv4 struct {
 
 func (x *StringIPv4) Reset() {
 	*x = StringIPv4{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[28]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1654,7 +1711,7 @@ func (x *StringIPv4) String() string {
 func (*StringIPv4) ProtoMessage() {}
 
 func (x *StringIPv4) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[28]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1699,7 +1756,7 @@ type StringNotIPv4 struct {
 
 func (x *StringNotIPv4) Reset() {
 	*x = StringNotIPv4{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[29]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1711,7 +1768,7 @@ func (x *StringNotIPv4) String() string {
 func (*StringNotIPv4) ProtoMessage() {}
 
 func (x *StringNotIPv4) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[29]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1756,7 +1813,7 @@ type StringIPv6 struct {
 
 func (x *StringIPv6) Reset() {
 	*x = StringIPv6{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[30]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1768,7 +1825,7 @@ func (x *StringIPv6) String() string {
 func (*StringIPv6) ProtoMessage() {}
 
 func (x *StringIPv6) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[30]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1813,7 +1870,7 @@ type StringNotIPv6 struct {
 
 func (x *StringNotIPv6) Reset() {
 	*x = StringNotIPv6{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[31]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1825,7 +1882,7 @@ func (x *StringNotIPv6) String() string {
 func (*StringNotIPv6) ProtoMessage() {}
 
 func (x *StringNotIPv6) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[31]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1870,7 +1927,7 @@ type StringIPWithPrefixLen struct {
 
 func (x *StringIPWithPrefixLen) Reset() {
 	*x = StringIPWithPrefixLen{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[32]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1882,7 +1939,7 @@ func (x *StringIPWithPrefixLen) String() string {
 func (*StringIPWithPrefixLen) ProtoMessage() {}
 
 func (x *StringIPWithPrefixLen) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[32]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1927,7 +1984,7 @@ type StringNotIPWithPrefixLen struct {
 
 func (x *StringNotIPWithPrefixLen) Reset() {
 	*x = StringNotIPWithPrefixLen{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[33]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1939,7 +1996,7 @@ func (x *StringNotIPWithPrefixLen) String() string {
 func (*StringNotIPWithPrefixLen) ProtoMessage() {}
 
 func (x *StringNotIPWithPrefixLen) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[33]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1984,7 +2041,7 @@ type StringIPv4WithPrefixLen struct {
 
 func (x *StringIPv4WithPrefixLen) Reset() {
 	*x = StringIPv4WithPrefixLen{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[34]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1996,7 +2053,7 @@ func (x *StringIPv4WithPrefixLen) String() string {
 func (*StringIPv4WithPrefixLen) ProtoMessage() {}
 
 func (x *StringIPv4WithPrefixLen) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[34]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2041,7 +2098,7 @@ type StringNotIPv4WithPrefixLen struct {
 
 func (x *StringNotIPv4WithPrefixLen) Reset() {
 	*x = StringNotIPv4WithPrefixLen{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[35]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2053,7 +2110,7 @@ func (x *StringNotIPv4WithPrefixLen) String() string {
 func (*StringNotIPv4WithPrefixLen) ProtoMessage() {}
 
 func (x *StringNotIPv4WithPrefixLen) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[35]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2098,7 +2155,7 @@ type StringIPv6WithPrefixLen struct {
 
 func (x *StringIPv6WithPrefixLen) Reset() {
 	*x = StringIPv6WithPrefixLen{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[36]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2110,7 +2167,7 @@ func (x *StringIPv6WithPrefixLen) String() string {
 func (*StringIPv6WithPrefixLen) ProtoMessage() {}
 
 func (x *StringIPv6WithPrefixLen) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[36]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2155,7 +2212,7 @@ type StringNotIPv6WithPrefixLen struct {
 
 func (x *StringNotIPv6WithPrefixLen) Reset() {
 	*x = StringNotIPv6WithPrefixLen{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[37]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2167,7 +2224,7 @@ func (x *StringNotIPv6WithPrefixLen) String() string {
 func (*StringNotIPv6WithPrefixLen) ProtoMessage() {}
 
 func (x *StringNotIPv6WithPrefixLen) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[37]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2212,7 +2269,7 @@ type StringIPPrefix struct {
 
 func (x *StringIPPrefix) Reset() {
 	*x = StringIPPrefix{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[38]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2224,7 +2281,7 @@ func (x *StringIPPrefix) String() string {
 func (*StringIPPrefix) ProtoMessage() {}
 
 func (x *StringIPPrefix) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[38]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2269,7 +2326,7 @@ type StringNotIPPrefix struct {
 
 func (x *StringNotIPPrefix) Reset() {
 	*x = StringNotIPPrefix{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[39]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2281,7 +2338,7 @@ func (x *StringNotIPPrefix) String() string {
 func (*StringNotIPPrefix) ProtoMessage() {}
 
 func (x *StringNotIPPrefix) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[39]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2326,7 +2383,7 @@ type StringIPv4Prefix struct {
 
 func (x *StringIPv4Prefix) Reset() {
 	*x = StringIPv4Prefix{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[40]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2338,7 +2395,7 @@ func (x *StringIPv4Prefix) String() string {
 func (*StringIPv4Prefix) ProtoMessage() {}
 
 func (x *StringIPv4Prefix) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[40]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2383,7 +2440,7 @@ type StringNotIPv4Prefix struct {
 
 func (x *StringNotIPv4Prefix) Reset() {
 	*x = StringNotIPv4Prefix{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[41]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2395,7 +2452,7 @@ func (x *StringNotIPv4Prefix) String() string {
 func (*StringNotIPv4Prefix) ProtoMessage() {}
 
 func (x *StringNotIPv4Prefix) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[41]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2440,7 +2497,7 @@ type StringIPv6Prefix struct {
 
 func (x *StringIPv6Prefix) Reset() {
 	*x = StringIPv6Prefix{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[42]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2452,7 +2509,7 @@ func (x *StringIPv6Prefix) String() string {
 func (*StringIPv6Prefix) ProtoMessage() {}
 
 func (x *StringIPv6Prefix) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[42]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2497,7 +2554,7 @@ type StringNotIPv6Prefix struct {
 
 func (x *StringNotIPv6Prefix) Reset() {
 	*x = StringNotIPv6Prefix{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[43]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2509,7 +2566,7 @@ func (x *StringNotIPv6Prefix) String() string {
 func (*StringNotIPv6Prefix) ProtoMessage() {}
 
 func (x *StringNotIPv6Prefix) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[43]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2554,7 +2611,7 @@ type StringURI struct {
 
 func (x *StringURI) Reset() {
 	*x = StringURI{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[44]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2566,7 +2623,7 @@ func (x *StringURI) String() string {
 func (*StringURI) ProtoMessage() {}
 
 func (x *StringURI) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[44]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2611,7 +2668,7 @@ type StringNotURI struct {
 
 func (x *StringNotURI) Reset() {
 	*x = StringNotURI{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[45]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2623,7 +2680,7 @@ func (x *StringNotURI) String() string {
 func (*StringNotURI) ProtoMessage() {}
 
 func (x *StringNotURI) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[45]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2668,7 +2725,7 @@ type StringURIRef struct {
 
 func (x *StringURIRef) Reset() {
 	*x = StringURIRef{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[46]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2680,7 +2737,7 @@ func (x *StringURIRef) String() string {
 func (*StringURIRef) ProtoMessage() {}
 
 func (x *StringURIRef) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[46]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2725,7 +2782,7 @@ type StringNotURIRef struct {
 
 func (x *StringNotURIRef) Reset() {
 	*x = StringNotURIRef{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[47]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2737,7 +2794,7 @@ func (x *StringNotURIRef) String() string {
 func (*StringNotURIRef) ProtoMessage() {}
 
 func (x *StringNotURIRef) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[47]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2782,7 +2839,7 @@ type StringUUID struct {
 
 func (x *StringUUID) Reset() {
 	*x = StringUUID{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[48]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2794,7 +2851,7 @@ func (x *StringUUID) String() string {
 func (*StringUUID) ProtoMessage() {}
 
 func (x *StringUUID) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[48]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2839,7 +2896,7 @@ type StringNotUUID struct {
 
 func (x *StringNotUUID) Reset() {
 	*x = StringNotUUID{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[49]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2851,7 +2908,7 @@ func (x *StringNotUUID) String() string {
 func (*StringNotUUID) ProtoMessage() {}
 
 func (x *StringNotUUID) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[49]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2896,7 +2953,7 @@ type StringTUUID struct {
 
 func (x *StringTUUID) Reset() {
 	*x = StringTUUID{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[50]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2908,7 +2965,7 @@ func (x *StringTUUID) String() string {
 func (*StringTUUID) ProtoMessage() {}
 
 func (x *StringTUUID) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[50]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2953,7 +3010,7 @@ type StringNotTUUID struct {
 
 func (x *StringNotTUUID) Reset() {
 	*x = StringNotTUUID{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[51]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2965,7 +3022,7 @@ func (x *StringNotTUUID) String() string {
 func (*StringNotTUUID) ProtoMessage() {}
 
 func (x *StringNotTUUID) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[51]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3010,7 +3067,7 @@ type StringULID struct {
 
 func (x *StringULID) Reset() {
 	*x = StringULID{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[52]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3022,7 +3079,7 @@ func (x *StringULID) String() string {
 func (*StringULID) ProtoMessage() {}
 
 func (x *StringULID) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[52]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3067,7 +3124,7 @@ type StringNotULID struct {
 
 func (x *StringNotULID) Reset() {
 	*x = StringNotULID{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[53]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3079,7 +3136,7 @@ func (x *StringNotULID) String() string {
 func (*StringNotULID) ProtoMessage() {}
 
 func (x *StringNotULID) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[53]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3124,7 +3181,7 @@ type StringULIDIgnore struct {
 
 func (x *StringULIDIgnore) Reset() {
 	*x = StringULIDIgnore{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[54]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3136,7 +3193,7 @@ func (x *StringULIDIgnore) String() string {
 func (*StringULIDIgnore) ProtoMessage() {}
 
 func (x *StringULIDIgnore) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[54]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3181,7 +3238,7 @@ type StringHttpHeaderName struct {
 
 func (x *StringHttpHeaderName) Reset() {
 	*x = StringHttpHeaderName{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[55]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3193,7 +3250,7 @@ func (x *StringHttpHeaderName) String() string {
 func (*StringHttpHeaderName) ProtoMessage() {}
 
 func (x *StringHttpHeaderName) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[55]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3238,7 +3295,7 @@ type StringHttpHeaderValue struct {
 
 func (x *StringHttpHeaderValue) Reset() {
 	*x = StringHttpHeaderValue{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[56]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3250,7 +3307,7 @@ func (x *StringHttpHeaderValue) String() string {
 func (*StringHttpHeaderValue) ProtoMessage() {}
 
 func (x *StringHttpHeaderValue) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[56]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3295,7 +3352,7 @@ type StringHttpHeaderNameLoose struct {
 
 func (x *StringHttpHeaderNameLoose) Reset() {
 	*x = StringHttpHeaderNameLoose{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[57]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3307,7 +3364,7 @@ func (x *StringHttpHeaderNameLoose) String() string {
 func (*StringHttpHeaderNameLoose) ProtoMessage() {}
 
 func (x *StringHttpHeaderNameLoose) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[57]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3352,7 +3409,7 @@ type StringHttpHeaderValueLoose struct {
 
 func (x *StringHttpHeaderValueLoose) Reset() {
 	*x = StringHttpHeaderValueLoose{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[58]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3364,7 +3421,7 @@ func (x *StringHttpHeaderValueLoose) String() string {
 func (*StringHttpHeaderValueLoose) ProtoMessage() {}
 
 func (x *StringHttpHeaderValueLoose) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[58]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3409,7 +3466,7 @@ type StringUUIDIgnore struct {
 
 func (x *StringUUIDIgnore) Reset() {
 	*x = StringUUIDIgnore{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[59]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3421,7 +3478,7 @@ func (x *StringUUIDIgnore) String() string {
 func (*StringUUIDIgnore) ProtoMessage() {}
 
 func (x *StringUUIDIgnore) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[59]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3466,7 +3523,7 @@ type StringInOneof struct {
 
 func (x *StringInOneof) Reset() {
 	*x = StringInOneof{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[60]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3478,7 +3535,7 @@ func (x *StringInOneof) String() string {
 func (*StringInOneof) ProtoMessage() {}
 
 func (x *StringInOneof) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[60]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3563,7 +3620,7 @@ func (b0 StringInOneof_builder) Build() *StringInOneof {
 type case_StringInOneof_Foo protoreflect.FieldNumber
 
 func (x case_StringInOneof_Foo) String() string {
-	md := file_buf_validate_conformance_cases_strings_proto_msgTypes[60].Descriptor()
+	md := file_buf_validate_conformance_cases_strings_proto_msgTypes[61].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -3589,7 +3646,7 @@ type StringHostAndPort struct {
 
 func (x *StringHostAndPort) Reset() {
 	*x = StringHostAndPort{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[61]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3601,7 +3658,7 @@ func (x *StringHostAndPort) String() string {
 func (*StringHostAndPort) ProtoMessage() {}
 
 func (x *StringHostAndPort) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[61]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3646,7 +3703,7 @@ type StringHostAndOptionalPort struct {
 
 func (x *StringHostAndOptionalPort) Reset() {
 	*x = StringHostAndOptionalPort{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[62]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3658,7 +3715,7 @@ func (x *StringHostAndOptionalPort) String() string {
 func (*StringHostAndOptionalPort) ProtoMessage() {}
 
 func (x *StringHostAndOptionalPort) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[62]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3703,7 +3760,7 @@ type StringProtobufFQN struct {
 
 func (x *StringProtobufFQN) Reset() {
 	*x = StringProtobufFQN{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[63]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3715,7 +3772,7 @@ func (x *StringProtobufFQN) String() string {
 func (*StringProtobufFQN) ProtoMessage() {}
 
 func (x *StringProtobufFQN) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[63]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3760,7 +3817,7 @@ type StringProtobufDotFQN struct {
 
 func (x *StringProtobufDotFQN) Reset() {
 	*x = StringProtobufDotFQN{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[64]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3772,7 +3829,7 @@ func (x *StringProtobufDotFQN) String() string {
 func (*StringProtobufDotFQN) ProtoMessage() {}
 
 func (x *StringProtobufDotFQN) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[64]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3817,7 +3874,7 @@ type StringExample struct {
 
 func (x *StringExample) Reset() {
 	*x = StringExample{}
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[65]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3829,7 +3886,7 @@ func (x *StringExample) String() string {
 func (*StringExample) ProtoMessage() {}
 
 func (x *StringExample) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[65]
+	mi := &file_buf_validate_conformance_cases_strings_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3906,7 +3963,9 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"\x03val\x18\x01 \x01(\tB\x16\xbaH\x13r\x112\x0f(?i)^[a-z0-9]+$R\x03val\"9\n" +
 	"\x14StringPatternEscapes\x12!\n" +
 	"\x03val\x18\x01 \x01(\tB\x0f\xbaH\fr\n" +
-	"2\b\\* \\\\ \\wR\x03val\",\n" +
+	"2\b\\* \\\\ \\wR\x03val\"6\n" +
+	"\x17StringPatternUnanchored\x12\x1b\n" +
+	"\x03val\x18\x01 \x01(\tB\t\xbaH\x06r\x042\x02\\SR\x03val\",\n" +
 	"\fStringPrefix\x12\x1c\n" +
 	"\x03val\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05:\x03fooR\x03val\".\n" +
@@ -4018,7 +4077,7 @@ const file_buf_validate_conformance_cases_strings_proto_rawDesc = "" +
 	"\x03val\x18\x01 \x01(\tB\v\xbaH\br\x06\x92\x02\x03fooR\x03valB\x96\x02\n" +
 	"\"com.buf.validate.conformance.casesB\fStringsProtoP\x01ZFbuf.build/go/protovalidate/internal/gen/buf/validate/conformance/cases\xa2\x02\x04BVCC\xaa\x02\x1eBuf.Validate.Conformance.Cases\xca\x02\x1eBuf\\Validate\\Conformance\\Cases\xe2\x02*Buf\\Validate\\Conformance\\Cases\\GPBMetadata\xea\x02!Buf::Validate::Conformance::Casesb\x06proto3"
 
-var file_buf_validate_conformance_cases_strings_proto_msgTypes = make([]protoimpl.MessageInfo, 66)
+var file_buf_validate_conformance_cases_strings_proto_msgTypes = make([]protoimpl.MessageInfo, 67)
 var file_buf_validate_conformance_cases_strings_proto_goTypes = []any{
 	(*StringNone)(nil),                 // 0: buf.validate.conformance.cases.StringNone
 	(*StringConst)(nil),                // 1: buf.validate.conformance.cases.StringConst
@@ -4036,56 +4095,57 @@ var file_buf_validate_conformance_cases_strings_proto_goTypes = []any{
 	(*StringEqualMinMaxBytes)(nil),     // 13: buf.validate.conformance.cases.StringEqualMinMaxBytes
 	(*StringPattern)(nil),              // 14: buf.validate.conformance.cases.StringPattern
 	(*StringPatternEscapes)(nil),       // 15: buf.validate.conformance.cases.StringPatternEscapes
-	(*StringPrefix)(nil),               // 16: buf.validate.conformance.cases.StringPrefix
-	(*StringContains)(nil),             // 17: buf.validate.conformance.cases.StringContains
-	(*StringNotContains)(nil),          // 18: buf.validate.conformance.cases.StringNotContains
-	(*StringSuffix)(nil),               // 19: buf.validate.conformance.cases.StringSuffix
-	(*StringEmail)(nil),                // 20: buf.validate.conformance.cases.StringEmail
-	(*StringNotEmail)(nil),             // 21: buf.validate.conformance.cases.StringNotEmail
-	(*StringAddress)(nil),              // 22: buf.validate.conformance.cases.StringAddress
-	(*StringNotAddress)(nil),           // 23: buf.validate.conformance.cases.StringNotAddress
-	(*StringHostname)(nil),             // 24: buf.validate.conformance.cases.StringHostname
-	(*StringNotHostname)(nil),          // 25: buf.validate.conformance.cases.StringNotHostname
-	(*StringIP)(nil),                   // 26: buf.validate.conformance.cases.StringIP
-	(*StringNotIP)(nil),                // 27: buf.validate.conformance.cases.StringNotIP
-	(*StringIPv4)(nil),                 // 28: buf.validate.conformance.cases.StringIPv4
-	(*StringNotIPv4)(nil),              // 29: buf.validate.conformance.cases.StringNotIPv4
-	(*StringIPv6)(nil),                 // 30: buf.validate.conformance.cases.StringIPv6
-	(*StringNotIPv6)(nil),              // 31: buf.validate.conformance.cases.StringNotIPv6
-	(*StringIPWithPrefixLen)(nil),      // 32: buf.validate.conformance.cases.StringIPWithPrefixLen
-	(*StringNotIPWithPrefixLen)(nil),   // 33: buf.validate.conformance.cases.StringNotIPWithPrefixLen
-	(*StringIPv4WithPrefixLen)(nil),    // 34: buf.validate.conformance.cases.StringIPv4WithPrefixLen
-	(*StringNotIPv4WithPrefixLen)(nil), // 35: buf.validate.conformance.cases.StringNotIPv4WithPrefixLen
-	(*StringIPv6WithPrefixLen)(nil),    // 36: buf.validate.conformance.cases.StringIPv6WithPrefixLen
-	(*StringNotIPv6WithPrefixLen)(nil), // 37: buf.validate.conformance.cases.StringNotIPv6WithPrefixLen
-	(*StringIPPrefix)(nil),             // 38: buf.validate.conformance.cases.StringIPPrefix
-	(*StringNotIPPrefix)(nil),          // 39: buf.validate.conformance.cases.StringNotIPPrefix
-	(*StringIPv4Prefix)(nil),           // 40: buf.validate.conformance.cases.StringIPv4Prefix
-	(*StringNotIPv4Prefix)(nil),        // 41: buf.validate.conformance.cases.StringNotIPv4Prefix
-	(*StringIPv6Prefix)(nil),           // 42: buf.validate.conformance.cases.StringIPv6Prefix
-	(*StringNotIPv6Prefix)(nil),        // 43: buf.validate.conformance.cases.StringNotIPv6Prefix
-	(*StringURI)(nil),                  // 44: buf.validate.conformance.cases.StringURI
-	(*StringNotURI)(nil),               // 45: buf.validate.conformance.cases.StringNotURI
-	(*StringURIRef)(nil),               // 46: buf.validate.conformance.cases.StringURIRef
-	(*StringNotURIRef)(nil),            // 47: buf.validate.conformance.cases.StringNotURIRef
-	(*StringUUID)(nil),                 // 48: buf.validate.conformance.cases.StringUUID
-	(*StringNotUUID)(nil),              // 49: buf.validate.conformance.cases.StringNotUUID
-	(*StringTUUID)(nil),                // 50: buf.validate.conformance.cases.StringTUUID
-	(*StringNotTUUID)(nil),             // 51: buf.validate.conformance.cases.StringNotTUUID
-	(*StringULID)(nil),                 // 52: buf.validate.conformance.cases.StringULID
-	(*StringNotULID)(nil),              // 53: buf.validate.conformance.cases.StringNotULID
-	(*StringULIDIgnore)(nil),           // 54: buf.validate.conformance.cases.StringULIDIgnore
-	(*StringHttpHeaderName)(nil),       // 55: buf.validate.conformance.cases.StringHttpHeaderName
-	(*StringHttpHeaderValue)(nil),      // 56: buf.validate.conformance.cases.StringHttpHeaderValue
-	(*StringHttpHeaderNameLoose)(nil),  // 57: buf.validate.conformance.cases.StringHttpHeaderNameLoose
-	(*StringHttpHeaderValueLoose)(nil), // 58: buf.validate.conformance.cases.StringHttpHeaderValueLoose
-	(*StringUUIDIgnore)(nil),           // 59: buf.validate.conformance.cases.StringUUIDIgnore
-	(*StringInOneof)(nil),              // 60: buf.validate.conformance.cases.StringInOneof
-	(*StringHostAndPort)(nil),          // 61: buf.validate.conformance.cases.StringHostAndPort
-	(*StringHostAndOptionalPort)(nil),  // 62: buf.validate.conformance.cases.StringHostAndOptionalPort
-	(*StringProtobufFQN)(nil),          // 63: buf.validate.conformance.cases.StringProtobufFQN
-	(*StringProtobufDotFQN)(nil),       // 64: buf.validate.conformance.cases.StringProtobufDotFQN
-	(*StringExample)(nil),              // 65: buf.validate.conformance.cases.StringExample
+	(*StringPatternUnanchored)(nil),    // 16: buf.validate.conformance.cases.StringPatternUnanchored
+	(*StringPrefix)(nil),               // 17: buf.validate.conformance.cases.StringPrefix
+	(*StringContains)(nil),             // 18: buf.validate.conformance.cases.StringContains
+	(*StringNotContains)(nil),          // 19: buf.validate.conformance.cases.StringNotContains
+	(*StringSuffix)(nil),               // 20: buf.validate.conformance.cases.StringSuffix
+	(*StringEmail)(nil),                // 21: buf.validate.conformance.cases.StringEmail
+	(*StringNotEmail)(nil),             // 22: buf.validate.conformance.cases.StringNotEmail
+	(*StringAddress)(nil),              // 23: buf.validate.conformance.cases.StringAddress
+	(*StringNotAddress)(nil),           // 24: buf.validate.conformance.cases.StringNotAddress
+	(*StringHostname)(nil),             // 25: buf.validate.conformance.cases.StringHostname
+	(*StringNotHostname)(nil),          // 26: buf.validate.conformance.cases.StringNotHostname
+	(*StringIP)(nil),                   // 27: buf.validate.conformance.cases.StringIP
+	(*StringNotIP)(nil),                // 28: buf.validate.conformance.cases.StringNotIP
+	(*StringIPv4)(nil),                 // 29: buf.validate.conformance.cases.StringIPv4
+	(*StringNotIPv4)(nil),              // 30: buf.validate.conformance.cases.StringNotIPv4
+	(*StringIPv6)(nil),                 // 31: buf.validate.conformance.cases.StringIPv6
+	(*StringNotIPv6)(nil),              // 32: buf.validate.conformance.cases.StringNotIPv6
+	(*StringIPWithPrefixLen)(nil),      // 33: buf.validate.conformance.cases.StringIPWithPrefixLen
+	(*StringNotIPWithPrefixLen)(nil),   // 34: buf.validate.conformance.cases.StringNotIPWithPrefixLen
+	(*StringIPv4WithPrefixLen)(nil),    // 35: buf.validate.conformance.cases.StringIPv4WithPrefixLen
+	(*StringNotIPv4WithPrefixLen)(nil), // 36: buf.validate.conformance.cases.StringNotIPv4WithPrefixLen
+	(*StringIPv6WithPrefixLen)(nil),    // 37: buf.validate.conformance.cases.StringIPv6WithPrefixLen
+	(*StringNotIPv6WithPrefixLen)(nil), // 38: buf.validate.conformance.cases.StringNotIPv6WithPrefixLen
+	(*StringIPPrefix)(nil),             // 39: buf.validate.conformance.cases.StringIPPrefix
+	(*StringNotIPPrefix)(nil),          // 40: buf.validate.conformance.cases.StringNotIPPrefix
+	(*StringIPv4Prefix)(nil),           // 41: buf.validate.conformance.cases.StringIPv4Prefix
+	(*StringNotIPv4Prefix)(nil),        // 42: buf.validate.conformance.cases.StringNotIPv4Prefix
+	(*StringIPv6Prefix)(nil),           // 43: buf.validate.conformance.cases.StringIPv6Prefix
+	(*StringNotIPv6Prefix)(nil),        // 44: buf.validate.conformance.cases.StringNotIPv6Prefix
+	(*StringURI)(nil),                  // 45: buf.validate.conformance.cases.StringURI
+	(*StringNotURI)(nil),               // 46: buf.validate.conformance.cases.StringNotURI
+	(*StringURIRef)(nil),               // 47: buf.validate.conformance.cases.StringURIRef
+	(*StringNotURIRef)(nil),            // 48: buf.validate.conformance.cases.StringNotURIRef
+	(*StringUUID)(nil),                 // 49: buf.validate.conformance.cases.StringUUID
+	(*StringNotUUID)(nil),              // 50: buf.validate.conformance.cases.StringNotUUID
+	(*StringTUUID)(nil),                // 51: buf.validate.conformance.cases.StringTUUID
+	(*StringNotTUUID)(nil),             // 52: buf.validate.conformance.cases.StringNotTUUID
+	(*StringULID)(nil),                 // 53: buf.validate.conformance.cases.StringULID
+	(*StringNotULID)(nil),              // 54: buf.validate.conformance.cases.StringNotULID
+	(*StringULIDIgnore)(nil),           // 55: buf.validate.conformance.cases.StringULIDIgnore
+	(*StringHttpHeaderName)(nil),       // 56: buf.validate.conformance.cases.StringHttpHeaderName
+	(*StringHttpHeaderValue)(nil),      // 57: buf.validate.conformance.cases.StringHttpHeaderValue
+	(*StringHttpHeaderNameLoose)(nil),  // 58: buf.validate.conformance.cases.StringHttpHeaderNameLoose
+	(*StringHttpHeaderValueLoose)(nil), // 59: buf.validate.conformance.cases.StringHttpHeaderValueLoose
+	(*StringUUIDIgnore)(nil),           // 60: buf.validate.conformance.cases.StringUUIDIgnore
+	(*StringInOneof)(nil),              // 61: buf.validate.conformance.cases.StringInOneof
+	(*StringHostAndPort)(nil),          // 62: buf.validate.conformance.cases.StringHostAndPort
+	(*StringHostAndOptionalPort)(nil),  // 63: buf.validate.conformance.cases.StringHostAndOptionalPort
+	(*StringProtobufFQN)(nil),          // 64: buf.validate.conformance.cases.StringProtobufFQN
+	(*StringProtobufDotFQN)(nil),       // 65: buf.validate.conformance.cases.StringProtobufDotFQN
+	(*StringExample)(nil),              // 66: buf.validate.conformance.cases.StringExample
 }
 var file_buf_validate_conformance_cases_strings_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -4100,7 +4160,7 @@ func file_buf_validate_conformance_cases_strings_proto_init() {
 	if File_buf_validate_conformance_cases_strings_proto != nil {
 		return
 	}
-	file_buf_validate_conformance_cases_strings_proto_msgTypes[60].OneofWrappers = []any{
+	file_buf_validate_conformance_cases_strings_proto_msgTypes[61].OneofWrappers = []any{
 		(*stringInOneof_Bar)(nil),
 	}
 	type x struct{}
@@ -4109,7 +4169,7 @@ func file_buf_validate_conformance_cases_strings_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_buf_validate_conformance_cases_strings_proto_rawDesc), len(file_buf_validate_conformance_cases_strings_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   66,
+			NumMessages:   67,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

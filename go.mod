@@ -3,7 +3,7 @@ module buf.build/go/protovalidate
 go 1.26.0
 
 require (
-	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20260825204119-511051f7f437.2
+	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2
 	buf.build/go/hyperpb v0.1.3
 	cel.dev/cel-go v0.33.4
 	github.com/brianvoe/gofakeit/v6 v6.28.0
