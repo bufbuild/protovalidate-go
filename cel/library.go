@@ -17,7 +17,6 @@ package cel
 import (
 	"bytes"
 	"math"
-	"strings"
 	"sync"
 
 	"buf.build/go/protovalidate/internal/rules"
@@ -275,20 +274,6 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			),
 		),
 		cel.Function(overloads.Contains,
-			cel.MemberOverload(
-				overloads.ContainsString, []*cel.Type{cel.StringType, cel.StringType}, cel.BoolType,
-				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
-					substr, ok := rhs.Value().(string)
-					if !ok {
-						return types.UnsupportedRefValConversionErr(rhs)
-					}
-					value, ok := lhs.Value().(string)
-					if !ok {
-						return types.UnsupportedRefValConversionErr(lhs)
-					}
-					return types.Bool(strings.Contains(value, substr))
-				}),
-			),
 			cel.MemberOverload("contains_bytes", []*cel.Type{cel.BytesType, cel.BytesType}, cel.BoolType,
 				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
 					substr, ok := rhs.Value().([]byte)
@@ -304,20 +289,6 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			),
 		),
 		cel.Function(overloads.EndsWith,
-			cel.MemberOverload(
-				overloads.EndsWithString, []*cel.Type{cel.StringType, cel.StringType}, cel.BoolType,
-				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
-					suffix, ok := rhs.Value().(string)
-					if !ok {
-						return types.UnsupportedRefValConversionErr(rhs)
-					}
-					value, ok := lhs.Value().(string)
-					if !ok {
-						return types.UnsupportedRefValConversionErr(lhs)
-					}
-					return types.Bool(strings.HasSuffix(value, suffix))
-				}),
-			),
 			cel.MemberOverload("ends_with_bytes", []*cel.Type{cel.BytesType, cel.BytesType}, cel.BoolType,
 				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
 					suffix, ok := rhs.Value().([]byte)
@@ -333,20 +304,6 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			),
 		),
 		cel.Function(overloads.StartsWith,
-			cel.MemberOverload(
-				overloads.StartsWithString, []*cel.Type{cel.StringType, cel.StringType}, cel.BoolType,
-				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
-					prefix, ok := rhs.Value().(string)
-					if !ok {
-						return types.UnsupportedRefValConversionErr(rhs)
-					}
-					value, ok := lhs.Value().(string)
-					if !ok {
-						return types.UnsupportedRefValConversionErr(lhs)
-					}
-					return types.Bool(strings.HasPrefix(value, prefix))
-				}),
-			),
 			cel.MemberOverload("starts_with_bytes", []*cel.Type{cel.BytesType, cel.BytesType}, cel.BoolType,
 				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
 					prefix, ok := rhs.Value().([]byte)
