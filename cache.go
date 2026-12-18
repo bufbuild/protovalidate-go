@@ -255,6 +255,11 @@ func (c *cache) loadOrCompileStandardRule(
 			fieldPathElement(ruleFieldDesc),
 		},
 	}
+	if ruleFieldDesc.IsExtension() {
+		if env, err = extendEnv(env, cel.TypeDescs(transitiveFiles(ruleFieldDesc.ParentFile())...)); err != nil {
+			return set, err
+		}
+	}
 	set, err = compileASTs(exprs, env)
 	if err != nil {
 		return set, &CompilationError{cause: fmt.Errorf(
@@ -303,4 +308,24 @@ func reparseUnrecognized(
 		}
 	}
 	return nil
+}
+
+// transitiveFiles returns file and every file it imports, directly or
+// indirectly.
+func transitiveFiles(file protoreflect.FileDescriptor) []any {
+	seen := map[string]bool{}
+	var files []any
+	var visit func(protoreflect.FileDescriptor)
+	visit = func(current protoreflect.FileDescriptor) {
+		if seen[current.Path()] {
+			return
+		}
+		seen[current.Path()] = true
+		files = append(files, current)
+		for i := range current.Imports().Len() {
+			visit(current.Imports().Get(i).FileDescriptor)
+		}
+	}
+	visit(file)
+	return files
 }
