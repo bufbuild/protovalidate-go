@@ -1016,3 +1016,120 @@ func canonicalRuleValue(v protoreflect.Value) any {
 		return val
 	}
 }
+
+// TestDynamicCELTypeReferences checks that CEL rules on dynamic descriptors
+// can reference a type from another file by its fully qualified name.
+func TestDynamicCELTypeReferences(t *testing.T) {
+	t.Parallel()
+	const levelHigh = "test.typeref.rules.Level.LEVEL_HIGH"
+	predefinedOpts := &descriptorpb.FieldOptions{}
+	proto.SetExtension(predefinedOpts, validate.E_Predefined, validate.PredefinedRules_builder{
+		Cel: []*validate.Rule{validate.Rule_builder{
+			Id:         new("not_high"),
+			Expression: new("this != " + levelHigh),
+		}.Build()},
+	}.Build())
+	registry := newRegistryWithValidateProto(t)
+	rulesFile, err := protodesc.NewFile(&descriptorpb.FileDescriptorProto{
+		Name:       new("test/typeref/rules.proto"),
+		Package:    new("test.typeref.rules"),
+		Syntax:     new("proto2"),
+		Dependency: []string{"buf/validate/validate.proto"},
+		EnumType: []*descriptorpb.EnumDescriptorProto{{
+			Name: new("Level"),
+			Value: []*descriptorpb.EnumValueDescriptorProto{
+				{Name: new("LEVEL_UNSPECIFIED"), Number: proto.Int32(0)},
+				{Name: new("LEVEL_LOW"), Number: proto.Int32(1)},
+				{Name: new("LEVEL_HIGH"), Number: proto.Int32(2)},
+			},
+		}},
+		Extension: []*descriptorpb.FieldDescriptorProto{{
+			Name:     new("not_high"),
+			Number:   proto.Int32(50001),
+			Label:    descriptorpb.FieldDescriptorProto_LABEL_OPTIONAL.Enum(),
+			Type:     descriptorpb.FieldDescriptorProto_TYPE_BOOL.Enum(),
+			Extendee: new(".buf.validate.EnumRules"),
+			Options:  predefinedOpts,
+		}},
+	}, registry)
+	require.NoError(t, err)
+	require.NoError(t, registry.RegisterFile(rulesFile))
+
+	enumRules := &validate.EnumRules{}
+	proto.SetExtension(enumRules, dynamicpb.NewExtensionType(rulesFile.Extensions().Get(0)), true)
+	messageOpts := &descriptorpb.MessageOptions{}
+	proto.SetExtension(messageOpts, validate.E_Message, validate.MessageRules_builder{
+		Cel: []*validate.Rule{validate.Rule_builder{
+			Id:         new("message_cel"),
+			Expression: new("this.level != " + levelHigh),
+		}.Build()},
+	}.Build())
+	levelField := func(opts *descriptorpb.FieldOptions) []*descriptorpb.FieldDescriptorProto {
+		return []*descriptorpb.FieldDescriptorProto{{
+			Name:     new("level"),
+			Number:   proto.Int32(1),
+			Label:    descriptorpb.FieldDescriptorProto_LABEL_OPTIONAL.Enum(),
+			Type:     descriptorpb.FieldDescriptorProto_TYPE_ENUM.Enum(),
+			TypeName: new(".test.typeref.rules.Level"),
+			Options:  opts,
+		}}
+	}
+	appFile, err := protodesc.NewFile(&descriptorpb.FileDescriptorProto{
+		Name:       new("test/typeref/app.proto"),
+		Package:    new("test.typeref.app"),
+		Syntax:     new("proto2"),
+		Dependency: []string{"buf/validate/validate.proto", "test/typeref/rules.proto"},
+		MessageType: []*descriptorpb.DescriptorProto{
+			{
+				Name:  new("Predefined"),
+				Field: levelField(fieldOpts(validate.FieldRules_builder{Enum: enumRules}.Build())),
+			},
+			{
+				Name: new("FieldCel"),
+				Field: levelField(fieldOpts(validate.FieldRules_builder{
+					Cel: []*validate.Rule{validate.Rule_builder{
+						Id:         new("field_cel"),
+						Expression: new("this != " + levelHigh),
+					}.Build()},
+				}.Build())),
+			},
+			{
+				Name:    new("MessageCel"),
+				Field:   levelField(nil),
+				Options: messageOpts,
+			},
+		},
+	}, registry)
+	require.NoError(t, err)
+
+	tests := []struct {
+		message    protoreflect.Name
+		wantRuleID string
+	}{
+		{message: "Predefined", wantRuleID: "not_high"},
+		{message: "FieldCel", wantRuleID: "field_cel"},
+		{message: "MessageCel", wantRuleID: "message_cel"},
+	}
+	for _, test := range tests {
+		t.Run(string(test.message), func(t *testing.T) {
+			t.Parallel()
+			desc := appFile.Messages().ByName(test.message)
+			levelDesc := desc.Fields().ByName("level")
+			low := dynamicpb.NewMessage(desc)
+			low.Set(levelDesc, protoreflect.ValueOfEnum(1))
+			high := dynamicpb.NewMessage(desc)
+			high.Set(levelDesc, protoreflect.ValueOfEnum(2))
+			for _, disableNative := range []bool{false, true} {
+				opts := []ValidatorOption{WithExtensionTypeResolver(dynamicpb.NewTypes(registry))}
+				if disableNative {
+					opts = append(opts, WithDisableNativeRules())
+				}
+				val, err := New(opts...)
+				require.NoError(t, err)
+				require.NoError(t, val.Validate(low), "disableNative=%v", disableNative)
+				assert.Equal(t, []string{test.wantRuleID}, violationRuleIDs(t, val.Validate(high)),
+					"disableNative=%v", disableNative)
+			}
+		})
+	}
+}

@@ -330,6 +330,7 @@ func (bldr *builder) processFieldExpressions(
 	opts := append(
 		pvcel.RequiredEnvOptions(fieldDesc),
 		cel.Variable("this", celTyp),
+		cel.Types(dynamicpb.NewMessage(fieldDesc.ContainingMessage())),
 	)
 	compileWithPath := func(exprs expressions, fieldPathElement *validate.FieldPathElement, descriptor protoreflect.FieldDescriptor) (set programSet, err error) {
 		set, err = compile(exprs, bldr.env, opts...)
