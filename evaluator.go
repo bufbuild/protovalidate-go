@@ -25,10 +25,8 @@ type evaluator interface {
 	// Tautology returns true if the evaluator always succeeds.
 	Tautology() bool
 
-	// Evaluate checks that the provided val is valid. Unless failFast is true,
-	// evaluation attempts to find all violations present in val instead of
-	// returning an error on the first violation. The returned error will be one
-	// of the following expected types:
+	// Evaluate checks that the provided val is valid. Evaluation stops at the
+	// configured violation limit. The returned error will be one of the following types:
 	//
 	//   - *ValidationError: val is invalid.
 	//   - *RuntimeError: error evaluating val determined at runtime.
@@ -48,16 +46,15 @@ type messageEvaluator interface {
 	EvaluateMessage(msg protoreflect.Message, cfg *validationConfig) error
 }
 
-// evaluators are a set of evaluator applied together to a value. Evaluation
-// merges all errors.ValidationError violations or short-circuits if failFast is
-// true or a different error is returned.
+// evaluators apply rules to a value until they reach the violation limit
+// or encounter a non-validation error.
 type evaluators []evaluator
 
 func (e evaluators) Evaluate(msg protoreflect.Message, val protoreflect.Value, cfg *validationConfig) (err error) {
-	var ok bool
 	for _, eval := range e {
 		evalErr := eval.Evaluate(msg, val, cfg)
-		if ok, err = mergeViolations(err, evalErr, cfg); !ok {
+		cfg, err = mergeViolations(err, evalErr, cfg)
+		if cfg == nil {
 			return err
 		}
 	}
@@ -82,10 +79,10 @@ func (m messageEvaluators) Evaluate(val protoreflect.Value, cfg *validationConfi
 }
 
 func (m messageEvaluators) EvaluateMessage(msg protoreflect.Message, cfg *validationConfig) (err error) {
-	var ok bool
 	for _, eval := range m {
 		evalErr := eval.EvaluateMessage(msg, cfg)
-		if ok, err = mergeViolations(err, evalErr, cfg); !ok {
+		cfg, err = mergeViolations(err, evalErr, cfg)
+		if cfg == nil {
 			return err
 		}
 	}

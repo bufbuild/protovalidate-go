@@ -75,7 +75,7 @@ func (a *anyPB) Evaluate(_ protoreflect.Message, val protoreflect.Value, cfg *va
 				RuleValue:       a.InValue,
 				RuleDescriptor:  anyInRuleDescriptor,
 			})
-			if cfg.failFast {
+			if cfg.limitReached(len(err.Violations)) {
 				return err
 			}
 		}

@@ -34,8 +34,8 @@ type programSet struct {
 
 // Eval applies the contained expressions to the provided `this` val, returning
 // either *errors.ValidationError if the input is invalid or errors.RuntimeError
-// if there is a type or range error. If failFast is true, execution stops at
-// the first failed expression.
+// if there is a type or range error. Evaluation stops once the violation
+// limit is reached.
 func (s programSet) Eval(
 	val protoreflect.Value,
 	fieldDesc protoreflect.FieldDescriptor,
@@ -55,7 +55,7 @@ func (s programSet) Eval(
 		}
 		if violation != nil {
 			violations = append(violations, violation)
-			if cfg.failFast {
+			if cfg.limitReached(len(violations)) {
 				break
 			}
 		}

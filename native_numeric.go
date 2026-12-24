@@ -526,14 +526,14 @@ func (n *nativeNumericCompare[T]) Evaluate(_ protoreflect.Message, val protorefl
 			n.config.typeName+".const",
 			"must equal "+format(*n.constVal),
 			val, n.config.makeRuleVal(*n.constVal)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
 
 	if v := n.evaluateRange(valT, val); v != nil {
 		violations = append(violations, v)
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -543,7 +543,7 @@ func (n *nativeNumericCompare[T]) Evaluate(_ protoreflect.Message, val protorefl
 			n.config.typeName+".in",
 			"must be in list "+formatList(n.inVals),
 			val, sliceToListValue(n.config.newRules(), n.config.descs.inSite.desc, n.inVals, n.config.makeRuleVal)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -553,7 +553,7 @@ func (n *nativeNumericCompare[T]) Evaluate(_ protoreflect.Message, val protorefl
 			n.config.typeName+".not_in",
 			"must not be in list "+formatList(n.notInVals),
 			val, sliceToListValue(n.config.newRules(), n.config.descs.notInSite.desc, n.notInVals, n.config.makeRuleVal)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -563,7 +563,7 @@ func (n *nativeNumericCompare[T]) Evaluate(_ protoreflect.Message, val protorefl
 			n.config.typeName+".finite",
 			"must be finite",
 			val, protoreflect.ValueOfBool(true)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}

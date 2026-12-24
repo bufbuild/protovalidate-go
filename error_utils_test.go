@@ -65,12 +65,12 @@ func TestMerge(t *testing.T) {
 
 	t.Run("no errors", func(t *testing.T) {
 		t.Parallel()
-		ok, err := mergeViolations(nil, nil, &validationConfig{failFast: true})
+		next, err := mergeViolations(nil, nil, &validationConfig{maxViolations: 1})
 		require.NoError(t, err)
-		assert.True(t, ok)
-		ok, err = mergeViolations(nil, nil, &validationConfig{failFast: false})
+		assert.NotNil(t, next)
+		next, err = mergeViolations(nil, nil, &validationConfig{})
 		require.NoError(t, err)
-		assert.True(t, ok)
+		assert.NotNil(t, next)
 	})
 
 	t.Run("no dst", func(t *testing.T) {
@@ -79,12 +79,12 @@ func TestMerge(t *testing.T) {
 		t.Run("non-validation", func(t *testing.T) {
 			t.Parallel()
 			someErr := errors.New("some error")
-			ok, err := mergeViolations(nil, someErr, &validationConfig{failFast: true})
+			next, err := mergeViolations(nil, someErr, &validationConfig{maxViolations: 1})
 			assert.Equal(t, someErr, err)
-			assert.False(t, ok)
-			ok, err = mergeViolations(nil, someErr, &validationConfig{failFast: false})
+			assert.Nil(t, next)
+			next, err = mergeViolations(nil, someErr, &validationConfig{})
 			assert.Equal(t, someErr, err)
-			assert.False(t, ok)
+			assert.Nil(t, next)
 		})
 
 		t.Run("validation", func(t *testing.T) {
@@ -94,15 +94,15 @@ func TestMerge(t *testing.T) {
 					RuleId: new("foo"),
 				}.Build(),
 			}}}
-			ok, err := mergeViolations(nil, exErr, &validationConfig{failFast: true})
+			next, err := mergeViolations(nil, exErr, &validationConfig{maxViolations: 1})
 			var valErr *ValidationError
 			require.ErrorAs(t, err, &valErr)
 			assert.True(t, proto.Equal(exErr.ToProto(), valErr.ToProto()))
-			assert.False(t, ok)
-			ok, err = mergeViolations(nil, exErr, &validationConfig{failFast: false})
+			assert.Nil(t, next)
+			next, err = mergeViolations(nil, exErr, &validationConfig{})
 			require.ErrorAs(t, err, &valErr)
 			assert.True(t, proto.Equal(exErr.ToProto(), valErr.ToProto()))
-			assert.True(t, ok)
+			assert.NotNil(t, next)
 		})
 	})
 
@@ -117,12 +117,12 @@ func TestMerge(t *testing.T) {
 					RuleId: new("foo"),
 				}.Build(),
 			}}}
-			ok, err := mergeViolations(dstErr, srcErr, &validationConfig{failFast: true})
+			next, err := mergeViolations(dstErr, srcErr, &validationConfig{maxViolations: 1})
 			assert.Equal(t, dstErr, err)
-			assert.False(t, ok)
-			ok, err = mergeViolations(dstErr, srcErr, &validationConfig{failFast: false})
+			assert.Nil(t, next)
+			next, err = mergeViolations(dstErr, srcErr, &validationConfig{})
 			assert.Equal(t, dstErr, err)
-			assert.False(t, ok)
+			assert.Nil(t, next)
 		})
 
 		t.Run("non-validation src", func(t *testing.T) {
@@ -133,12 +133,12 @@ func TestMerge(t *testing.T) {
 				}.Build(),
 			}}}
 			srcErr := errors.New("some error")
-			ok, err := mergeViolations(dstErr, srcErr, &validationConfig{failFast: true})
+			next, err := mergeViolations(dstErr, srcErr, &validationConfig{maxViolations: 1})
 			assert.Equal(t, srcErr, err)
-			assert.False(t, ok)
-			ok, err = mergeViolations(dstErr, srcErr, &validationConfig{failFast: false})
+			assert.Nil(t, next)
+			next, err = mergeViolations(dstErr, srcErr, &validationConfig{})
 			assert.Equal(t, srcErr, err)
-			assert.False(t, ok)
+			assert.Nil(t, next)
 		})
 
 		t.Run("validation", func(t *testing.T) {
@@ -162,20 +162,20 @@ func TestMerge(t *testing.T) {
 					RuleId: new("bar"),
 				}.Build()},
 			}}
-			ok, err := mergeViolations(dstErr, srcErr, &validationConfig{failFast: true})
+			next, err := mergeViolations(dstErr, srcErr, &validationConfig{maxViolations: 1})
 			var valErr *ValidationError
 			require.ErrorAs(t, err, &valErr)
 			assert.True(t, proto.Equal(exErr.ToProto(), valErr.ToProto()))
-			assert.False(t, ok)
+			assert.Nil(t, next)
 			dstErr = &ValidationError{Violations: []*Violation{{
 				Proto: validate.Violation_builder{
 					RuleId: new("foo"),
 				}.Build(),
 			}}}
-			ok, err = mergeViolations(dstErr, srcErr, &validationConfig{failFast: false})
+			next, err = mergeViolations(dstErr, srcErr, &validationConfig{})
 			require.ErrorAs(t, err, &valErr)
 			assert.True(t, proto.Equal(exErr.ToProto(), valErr.ToProto()))
-			assert.True(t, ok)
+			assert.NotNil(t, next)
 		})
 	})
 }

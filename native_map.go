@@ -95,7 +95,7 @@ func (n *nativeMapEval) Evaluate(_ protoreflect.Message, val protoreflect.Value,
 			"map.min_pairs",
 			fmt.Sprintf("map must be at least %d entries", n.minPairs),
 			val, protoreflect.ValueOfUint64(n.minPairs)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -106,7 +106,7 @@ func (n *nativeMapEval) Evaluate(_ protoreflect.Message, val protoreflect.Value,
 			"map.max_pairs",
 			fmt.Sprintf("map must be at most %d entries", n.maxPairs),
 			val, protoreflect.ValueOfUint64(n.maxPairs)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}

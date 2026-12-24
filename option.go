@@ -98,11 +98,17 @@ type Option interface {
 	ValidationOption
 }
 
-// WithFailFast specifies whether validation should fail on the first rule
-// violation encountered or if all violations should be accumulated. By default,
-// all violations are accumulated.
+// WithFailFast stops validation at the first violation.
+// It is shorthand for WithMaxViolations(1).
 func WithFailFast() Option {
-	return &failFastOption{}
+	return WithMaxViolations(1)
+}
+
+// WithMaxViolations stops validation after n violations across the entire
+// message, including nested messages. A non-positive n collects all violations
+// (the default). If used with [WithFailFast], the last option wins.
+func WithMaxViolations(n int) Option {
+	return maxViolationsOption(n)
 }
 
 // WithDisableNativeRules specifies whether validation should always use CEL rules.
@@ -151,14 +157,14 @@ func (o *filterOption) applyToValidation(cfg *validationConfig) {
 	cfg.filter = o.filter
 }
 
-type failFastOption struct{}
+type maxViolationsOption int
 
-func (o *failFastOption) applyToValidator(cfg *config) {
-	cfg.failFast = true
+func (o maxViolationsOption) applyToValidator(cfg *config) {
+	cfg.maxViolations = int(o)
 }
 
-func (o *failFastOption) applyToValidation(cfg *validationConfig) {
-	cfg.failFast = true
+func (o maxViolationsOption) applyToValidation(cfg *validationConfig) {
+	cfg.maxViolations = int(o)
 }
 
 type disableNativeRulesOption struct{}

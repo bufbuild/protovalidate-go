@@ -388,8 +388,8 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 		violations = append(violations, n.newViolation(strDescs.constSite,
 			"string.const", fmt.Sprintf("must equal `%s`", *n.constVal),
 			val, protoreflect.ValueOfString(*n.constVal)))
-		if cfg.failFast {
-			return &ValidationError{Violations: violations[:1]}
+		if cfg.limitReached(len(violations)) {
+			return &ValidationError{Violations: violations[:cfg.maxViolations]}
 		}
 	}
 
@@ -397,8 +397,8 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 		runeCount := uint64(utf8.RuneCountInString(strVal)) //nolint:gosec // cannot be negative
 		if vs := n.evaluateLength(runeCount, val); len(vs) > 0 {
 			violations = append(violations, vs...)
-			if cfg.failFast {
-				return &ValidationError{Violations: violations[:1]}
+			if cfg.limitReached(len(violations)) {
+				return &ValidationError{Violations: violations[:cfg.maxViolations]}
 			}
 		}
 	}
@@ -407,8 +407,8 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 		byteCount := uint64(len(strVal))
 		if vs := n.evaluateByteLength(byteCount, val); len(vs) > 0 {
 			violations = append(violations, vs...)
-			if cfg.failFast {
-				return &ValidationError{Violations: violations[:1]}
+			if cfg.limitReached(len(violations)) {
+				return &ValidationError{Violations: violations[:cfg.maxViolations]}
 			}
 		}
 	}
@@ -417,8 +417,8 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 		violations = append(violations, n.newViolation(strDescs.patternSite,
 			"string.pattern", fmt.Sprintf("does not match regex pattern `%s`", n.patternStr),
 			val, protoreflect.ValueOfString(n.patternStr)))
-		if cfg.failFast {
-			return &ValidationError{Violations: violations[:1]}
+		if cfg.limitReached(len(violations)) {
+			return &ValidationError{Violations: violations[:cfg.maxViolations]}
 		}
 	}
 
@@ -426,8 +426,8 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 		violations = append(violations, n.newViolation(strDescs.prefixSite,
 			"string.prefix", fmt.Sprintf("does not have prefix `%s`", *n.prefix),
 			val, protoreflect.ValueOfString(*n.prefix)))
-		if cfg.failFast {
-			return &ValidationError{Violations: violations[:1]}
+		if cfg.limitReached(len(violations)) {
+			return &ValidationError{Violations: violations[:cfg.maxViolations]}
 		}
 	}
 
@@ -435,8 +435,8 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 		violations = append(violations, n.newViolation(strDescs.suffixSite,
 			"string.suffix", fmt.Sprintf("does not have suffix `%s`", *n.suffix),
 			val, protoreflect.ValueOfString(*n.suffix)))
-		if cfg.failFast {
-			return &ValidationError{Violations: violations[:1]}
+		if cfg.limitReached(len(violations)) {
+			return &ValidationError{Violations: violations[:cfg.maxViolations]}
 		}
 	}
 
@@ -444,8 +444,8 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 		violations = append(violations, n.newViolation(strDescs.containsSite,
 			"string.contains", fmt.Sprintf("does not contain substring `%s`", *n.contains),
 			val, protoreflect.ValueOfString(*n.contains)))
-		if cfg.failFast {
-			return &ValidationError{Violations: violations[:1]}
+		if cfg.limitReached(len(violations)) {
+			return &ValidationError{Violations: violations[:cfg.maxViolations]}
 		}
 	}
 
@@ -453,8 +453,8 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 		violations = append(violations, n.newViolation(strDescs.notContainsSite,
 			"string.not_contains", fmt.Sprintf("contains substring `%s`", *n.notContains),
 			val, protoreflect.ValueOfString(*n.notContains)))
-		if cfg.failFast {
-			return &ValidationError{Violations: violations[:1]}
+		if cfg.limitReached(len(violations)) {
+			return &ValidationError{Violations: violations[:cfg.maxViolations]}
 		}
 	}
 
@@ -462,8 +462,8 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 		violations = append(violations, n.newViolation(strDescs.inSite,
 			"string.in", "must be in list "+formatStringList(n.inVals),
 			val, sliceToListValue(&validate.StringRules{}, strDescs.inSite.desc, n.inVals, protoreflect.ValueOfString)))
-		if cfg.failFast {
-			return &ValidationError{Violations: violations[:1]}
+		if cfg.limitReached(len(violations)) {
+			return &ValidationError{Violations: violations[:cfg.maxViolations]}
 		}
 	}
 
@@ -471,8 +471,8 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 		violations = append(violations, n.newViolation(strDescs.notInSite,
 			"string.not_in", "must not be in list "+formatStringList(n.notInVals),
 			val, sliceToListValue(&validate.StringRules{}, strDescs.notInSite.desc, n.notInVals, protoreflect.ValueOfString)))
-		if cfg.failFast {
-			return &ValidationError{Violations: violations[:1]}
+		if cfg.limitReached(len(violations)) {
+			return &ValidationError{Violations: violations[:cfg.maxViolations]}
 		}
 	}
 
@@ -480,15 +480,15 @@ func (n *nativeStringEval) Evaluate(_ protoreflect.Message, val protoreflect.Val
 	if n.wellKnownRule != nil {
 		if vs := n.checkWellKnown(strVal, val); len(vs) > 0 {
 			violations = append(violations, vs...)
-			if cfg.failFast {
-				return &ValidationError{Violations: violations[:1]}
+			if cfg.limitReached(len(violations)) {
+				return &ValidationError{Violations: violations[:cfg.maxViolations]}
 			}
 		}
 	} else if n.knownRegex != 0 {
 		if vs := n.checkKnownRegex(strVal, val); len(vs) > 0 {
 			violations = append(violations, vs...)
-			if cfg.failFast {
-				return &ValidationError{Violations: violations[:1]}
+			if cfg.limitReached(len(violations)) {
+				return &ValidationError{Violations: violations[:cfg.maxViolations]}
 			}
 		}
 	}

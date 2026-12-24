@@ -203,5 +203,5 @@ func TestNativeEnumViolationOrderAllRules(t *testing.T) {
 	assert.Equal(t, []string{"enum.const", "enum.defined_only", "enum.in", "enum.not_in"},
 		violationRuleIDs(t, eval.Evaluate(nil, undefined, &validationConfig{})))
 	assert.Equal(t, []string{"enum.const"},
-		violationRuleIDs(t, eval.Evaluate(nil, undefined, &validationConfig{failFast: true})))
+		violationRuleIDs(t, eval.Evaluate(nil, undefined, &validationConfig{maxViolations: 1})))
 }

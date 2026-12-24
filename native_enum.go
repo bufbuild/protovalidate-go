@@ -149,7 +149,7 @@ func (n *nativeEnumEval) Evaluate(_ protoreflect.Message, val protoreflect.Value
 		violation := enumProcessor(n, val, enumVal)
 		if violation != nil {
 			violations = append(violations, violation)
-			if cfg.failFast {
+			if cfg.limitReached(len(violations)) {
 				break
 			}
 		}

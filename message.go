@@ -39,15 +39,13 @@ func (m *message) Evaluate(_ protoreflect.Message, val protoreflect.Value, cfg *
 }
 
 func (m *message) EvaluateMessage(msg protoreflect.Message, cfg *validationConfig) error {
-	var (
-		err error
-		ok  bool
-	)
+	var err error
 	if cfg.filter == nil || cfg.filter.ShouldValidate(msg, msg.Descriptor()) {
 		if m.Err != nil {
 			return m.Err
 		}
-		if ok, err = mergeViolations(err, m.evaluators.EvaluateMessage(msg, cfg), cfg); !ok {
+		cfg, err = mergeViolations(err, m.evaluators.EvaluateMessage(msg, cfg), cfg)
+		if cfg == nil {
 			return err
 		}
 	}

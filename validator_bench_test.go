@@ -201,6 +201,53 @@ func BenchmarkCompileInt32GT(b *testing.B) {
 	}
 }
 
+func BenchmarkMaxViolations(b *testing.B) {
+	const size = 500_000
+	for _, tc := range []struct {
+		name    string
+		invalid int
+		limit   int
+	}{
+		{"Valid", 0, 0},
+		{"LastInvalid", 1, 0},
+		{"AllInvalid", size, 0},
+		{"AllInvalidLimit32", size, 32},
+	} {
+		b.Run(tc.name, func(b *testing.B) {
+			items := make([]*wrapperspb.Int32Value, size)
+			for i := range items {
+				value := int32(11)
+				if i >= size-tc.invalid {
+					value = 0
+				}
+				items[i] = wrapperspb.Int32(value)
+			}
+			msg := pb.RepeatedWrapperItems_builder{Val: items}.Build()
+			options := []ValidatorOption{WithMessages(msg), WithMaxViolations(tc.limit)}
+			if strings.EqualFold(os.Getenv("DISABLE_NATIVE_RULES"), "true") {
+				options = append(options, WithDisableNativeRules())
+			}
+			validator, err := New(options...)
+			require.NoError(b, err)
+			b.ReportAllocs()
+			for b.Loop() {
+				err = validator.Validate(msg)
+			}
+			if tc.invalid == 0 {
+				require.NoError(b, err)
+			} else {
+				var validationErr *ValidationError
+				require.ErrorAs(b, err, &validationErr)
+				want := tc.invalid
+				if tc.limit > 0 {
+					want = min(want, tc.limit)
+				}
+				require.Len(b, validationErr.Violations, want)
+			}
+		})
+	}
+}
+
 func BenchmarkMultiRuleError(b *testing.B) {
 	msg := pb.MultiRule_builder{Many: 1}.Build()
 	options := []ValidatorOption{WithMessages(msg), WithDisableLazy()}
