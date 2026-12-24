@@ -102,11 +102,11 @@ func TestSet(t *testing.T) {
 	require.NoError(t, err)
 
 	tests := []struct {
-		name     string
-		set      programSet
-		failFast bool
-		exViols  *validate.Violations
-		exErr    bool
+		name          string
+		set           programSet
+		maxViolations int
+		exViols       *validate.Violations
+		exErr         bool
 	}{
 		{
 			name: "empty",
@@ -167,8 +167,8 @@ func TestSet(t *testing.T) {
 			}.Build(),
 		},
 		{
-			name:     "invalid fail fast",
-			failFast: true,
+			name:          "invalid fail fast",
+			maxViolations: 1,
 			set: programSet{
 				programs: []compiledProgram{
 					{
@@ -196,7 +196,7 @@ func TestSet(t *testing.T) {
 			t.Parallel()
 
 			err := test.set.Eval(protoreflect.ValueOfBool(false), nil, &validationConfig{
-				failFast: test.failFast,
+				maxViolations: test.maxViolations,
 			})
 			switch {
 			case test.exViols != nil:

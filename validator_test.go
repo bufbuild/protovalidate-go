@@ -21,6 +21,7 @@ import (
 	pb "buf.build/go/protovalidate/internal/gen/tests/example/v1"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/apipb"
@@ -268,6 +269,63 @@ func TestValidator_Validate_RepeatedItemCel(t *testing.T) {
 		return !(m.Interface() == msg && d == pathsFd)
 	})))
 	require.NoError(t, err)
+}
+
+func TestWithMaxViolations(t *testing.T) {
+	t.Parallel()
+	messages := []proto.Message{
+		pb.Int32RuleOrder_builder{Val: 3}.Build(),
+		pb.HasMsgExprs_builder{X: 3}.Build(),
+		pb.NestedRules_builder{
+			Field:         &pb.AllRuleTypes{},
+			RepeatedField: []*pb.AllRuleTypes{{}, {}},
+			MapField:      map[string]*pb.AllRuleTypes{"key": {}},
+		}.Build(),
+		pb.MsgHasMap_builder{Int32Map: map[int32]int32{-1: 1}}.Build(),
+	}
+	for _, disableNative := range []bool{false, true} {
+		var opts []ValidatorOption
+		if disableNative {
+			opts = append(opts, WithDisableNativeRules())
+		}
+		validator, err := New(opts...)
+		require.NoError(t, err)
+		for _, msg := range messages {
+			var all *ValidationError
+			require.ErrorAs(t, validator.Validate(msg), &all)
+			require.Greater(t, len(all.Violations), 1)
+			for limit := 1; limit <= len(all.Violations)+1; limit++ {
+				var got *ValidationError
+				require.ErrorAs(t, validator.Validate(msg, WithMaxViolations(limit)), &got)
+				require.Len(t, got.Violations, min(limit, len(all.Violations)), "%T, limit %d", msg, limit)
+				for i, violation := range got.Violations {
+					assert.True(t, proto.Equal(all.Violations[i].Proto, violation.Proto), "%T, limit %d, violation %d", msg, limit, i)
+				}
+			}
+		}
+	}
+}
+
+func TestWithMaxViolationsStopsEvaluation(t *testing.T) {
+	t.Parallel()
+	validator, err := New(WithMaxViolations(2))
+	require.NoError(t, err)
+	valid := pb.BenchScalar_builder{X: 1}.Build()
+	msg := pb.BenchRepeatedMessage_builder{X: []*pb.BenchScalar{{}, valid, {}, {}}}.Build()
+	visited := 0
+	filter := WithFilter(FilterFunc(func(_ protoreflect.Message, desc protoreflect.Descriptor) bool {
+		if desc == valid.ProtoReflect().Descriptor() {
+			visited++
+		}
+		return true
+	}))
+	require.Len(t, violationRuleIDs(t, validator.Validate(msg, filter)), 2)
+	assert.Equal(t, 3, visited)
+	require.Len(t, violationRuleIDs(t, validator.Validate(msg, WithFailFast())), 1)
+	require.Len(t, violationRuleIDs(t, validator.Validate(msg, WithMaxViolations(0))), 3)
+	require.Len(t, violationRuleIDs(t, validator.Validate(msg, WithFailFast(), WithMaxViolations(2))), 2)
+	require.Len(t, violationRuleIDs(t, validator.Validate(msg)), 2)
+	require.NoError(t, validator.Validate(valid))
 }
 
 func TestValidator_Validate_Filter(t *testing.T) {

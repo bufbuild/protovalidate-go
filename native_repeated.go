@@ -182,7 +182,7 @@ func (n *nativeRepeatedEval) Evaluate(_ protoreflect.Message, val protoreflect.V
 			"repeated.min_items",
 			fmt.Sprintf("must contain at least %d item(s)", n.minItems),
 			val, protoreflect.ValueOfUint64(n.minItems)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -192,7 +192,7 @@ func (n *nativeRepeatedEval) Evaluate(_ protoreflect.Message, val protoreflect.V
 			"repeated.max_items",
 			fmt.Sprintf("must contain no more than %d item(s)", n.maxItems),
 			val, protoreflect.ValueOfUint64(n.maxItems)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -202,7 +202,7 @@ func (n *nativeRepeatedEval) Evaluate(_ protoreflect.Message, val protoreflect.V
 			"repeated.unique",
 			"repeated value must contain unique items",
 			val, protoreflect.ValueOfBool(true)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}

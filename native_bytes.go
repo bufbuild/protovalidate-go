@@ -284,7 +284,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 		violations = append(violations, n.newViolation(bytesDescs.constSite,
 			"bytes.const", fmt.Sprintf("must be %x", n.constVal),
 			val, protoreflect.ValueOfBytes(n.constVal)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -293,7 +293,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 		violations = append(violations, n.newViolation(bytesDescs.lenSite,
 			"bytes.len", fmt.Sprintf("must be %d bytes", *n.exactLen),
 			val, protoreflect.ValueOfUint64(*n.exactLen)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -302,7 +302,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 		violations = append(violations, n.newViolation(bytesDescs.minLenSite,
 			"bytes.min_len", fmt.Sprintf("must be at least %d bytes", n.minLen),
 			val, protoreflect.ValueOfUint64(n.minLen)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -311,7 +311,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 		violations = append(violations, n.newViolation(bytesDescs.maxLenSite,
 			"bytes.max_len", fmt.Sprintf("must be at most %d bytes", n.maxLen),
 			val, protoreflect.ValueOfUint64(n.maxLen)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -326,7 +326,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 			violations = append(violations, n.newViolation(bytesDescs.patternSite,
 				"bytes.pattern", fmt.Sprintf("must match regex pattern `%s`", n.patternStr),
 				val, protoreflect.ValueOfString(n.patternStr)))
-			if cfg.failFast {
+			if cfg.limitReached(len(violations)) {
 				return &ValidationError{Violations: violations}
 			}
 		}
@@ -336,7 +336,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 		violations = append(violations, n.newViolation(bytesDescs.prefixSite,
 			"bytes.prefix", fmt.Sprintf("does not have prefix %x", n.prefix),
 			val, protoreflect.ValueOfBytes(n.prefix)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -345,7 +345,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 		violations = append(violations, n.newViolation(bytesDescs.suffixSite,
 			"bytes.suffix", fmt.Sprintf("does not have suffix %x", n.suffix),
 			val, protoreflect.ValueOfBytes(n.suffix)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -354,7 +354,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 		violations = append(violations, n.newViolation(bytesDescs.containsSite,
 			"bytes.contains", fmt.Sprintf("does not contain %x", n.contains),
 			val, protoreflect.ValueOfBytes(n.contains)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -363,7 +363,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 		violations = append(violations, n.newViolation(bytesDescs.inSite,
 			"bytes.in", "must be in list "+formatBytesList(n.inVals),
 			val, sliceToListValue(&validate.BytesRules{}, bytesDescs.inSite.desc, n.inVals, protoreflect.ValueOfBytes)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -372,7 +372,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 		violations = append(violations, n.newViolation(bytesDescs.notInSite,
 			"bytes.not_in", "must not be in list "+formatBytesList(n.notInVals),
 			val, sliceToListValue(&validate.BytesRules{}, bytesDescs.notInSite.desc, n.notInVals, protoreflect.ValueOfBytes)))
-		if cfg.failFast {
+		if cfg.limitReached(len(violations)) {
 			return &ValidationError{Violations: violations}
 		}
 	}
@@ -380,7 +380,7 @@ func (n *nativeBytesEval) Evaluate(_ protoreflect.Message, val protoreflect.Valu
 	if n.wellKnown != nil {
 		if v := n.evaluateWellKnown(bytesVal, val); v != nil {
 			violations = append(violations, v)
-			if cfg.failFast {
+			if cfg.limitReached(len(violations)) {
 				return &ValidationError{Violations: violations}
 			}
 		}

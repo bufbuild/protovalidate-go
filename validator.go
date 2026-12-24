@@ -91,8 +91,8 @@ func New(options ...ValidatorOption) (Validator, error) {
 	return &validator{
 		builder: bldr,
 		cfg: &validationConfig{
-			failFast: cfg.failFast,
-			nowFn:    cfg.nowFn,
+			maxViolations: cfg.maxViolations,
+			nowFn:         cfg.nowFn,
 		},
 	}, nil
 }
@@ -136,7 +136,7 @@ func Validate(msg proto.Message, options ...ValidationOption) error {
 }
 
 type config struct {
-	failFast              bool
+	maxViolations         int
 	disableLazy           bool
 	desc                  []protoreflect.MessageDescriptor
 	extensionTypeResolver protoregistry.ExtensionTypeResolver
@@ -146,7 +146,7 @@ type config struct {
 }
 
 type validationConfig struct {
-	failFast bool
+	maxViolations int
 	// filter is nil if every rule should be validated.
 	filter Filter
 	nowFn  func() *timestamppb.Timestamp
@@ -156,6 +156,10 @@ type validationConfig struct {
 // descriptor in msg.
 func (cfg *validationConfig) shouldValidate(msg protoreflect.Message, descriptor protoreflect.Descriptor) bool {
 	return cfg.filter == nil || cfg.filter.ShouldValidate(msg, descriptor)
+}
+
+func (cfg *validationConfig) limitReached(count int) bool {
+	return cfg.maxViolations > 0 && count >= cfg.maxViolations
 }
 
 func (cfg *validationConfig) clone() *validationConfig {

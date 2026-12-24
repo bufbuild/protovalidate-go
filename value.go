@@ -49,15 +49,13 @@ func (v *value) EvaluateField(
 	cfg *validationConfig,
 	shouldValidate bool,
 ) error {
-	var (
-		err error
-		ok  bool
-	)
+	var err error
 	if shouldValidate {
 		if v.IgnoreEmpty && val.Equal(v.Zero) {
 			return nil
 		}
-		if ok, err = mergeViolations(err, v.Rules.Evaluate(msg, val, cfg), cfg); !ok {
+		cfg, err = mergeViolations(err, v.Rules.Evaluate(msg, val, cfg), cfg)
+		if cfg == nil {
 			return err
 		}
 	}

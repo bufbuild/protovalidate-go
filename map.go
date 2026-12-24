@@ -72,7 +72,6 @@ func newKVPairs(valEval *value) *kvPairs {
 }
 
 func (m *kvPairs) Evaluate(msg protoreflect.Message, val protoreflect.Value, cfg *validationConfig) (err error) {
-	var ok bool
 	val.Map().Range(func(key protoreflect.MapKey, value protoreflect.Value) bool {
 		evalErr := m.evalPairs(msg, key, value, cfg)
 		if evalErr != nil {
@@ -106,8 +105,8 @@ func (m *kvPairs) Evaluate(msg protoreflect.Message, val protoreflect.Value, cfg
 			}
 			updateViolationPaths(evalErr, element.Build(), m.RulePrefix.GetElements())
 		}
-		ok, err = mergeViolations(err, evalErr, cfg)
-		return ok
+		cfg, err = mergeViolations(err, evalErr, cfg)
+		return cfg != nil
 	})
 	return err
 }
@@ -115,8 +114,8 @@ func (m *kvPairs) Evaluate(msg protoreflect.Message, val protoreflect.Value, cfg
 func (m *kvPairs) evalPairs(msg protoreflect.Message, key protoreflect.MapKey, value protoreflect.Value, cfg *validationConfig) (err error) {
 	evalErr := m.KeyRules.EvaluateField(msg, key.Value(), cfg, true)
 	markViolationForKey(evalErr)
-	ok, err := mergeViolations(err, evalErr, cfg)
-	if !ok {
+	cfg, err = mergeViolations(err, evalErr, cfg)
+	if cfg == nil {
 		return err
 	}
 

@@ -625,5 +625,5 @@ func TestNativeStringViolationOrder(t *testing.T) {
 		[]string{"string.const", "string.len", "string.min_bytes", "string.prefix", "string.in"},
 		violationRuleIDs(t, eval.Evaluate(nil, value, &validationConfig{})))
 	assert.Equal(t, []string{"string.const"},
-		violationRuleIDs(t, eval.Evaluate(nil, value, &validationConfig{failFast: true})))
+		violationRuleIDs(t, eval.Evaluate(nil, value, &validationConfig{maxViolations: 1})))
 }

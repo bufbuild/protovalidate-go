@@ -48,7 +48,6 @@ func newListItems(valEval *value) *listItems {
 
 func (r *listItems) Evaluate(msg protoreflect.Message, val protoreflect.Value, cfg *validationConfig) error {
 	list := val.List()
-	var ok bool
 	var err error
 	for i := range list.Len() {
 		itemErr := r.ItemRules.EvaluateField(msg, list.Get(i), cfg, true)
@@ -60,7 +59,8 @@ func (r *listItems) Evaluate(msg protoreflect.Message, val protoreflect.Value, c
 				Index:       new(uint64(i)),
 			}.Build(), r.RulePrefix.GetElements())
 		}
-		if ok, err = mergeViolations(err, itemErr, cfg); !ok {
+		cfg, err = mergeViolations(err, itemErr, cfg)
+		if cfg == nil {
 			return err
 		}
 	}

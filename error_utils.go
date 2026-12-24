@@ -25,33 +25,43 @@ import (
 	"google.golang.org/protobuf/types/descriptorpb"
 )
 
-// mergeViolations is a utility to resolve and combine errors resulting from
-// evaluation. If ok is false, execution of validation should stop (either due
-// to failFast or the result is not a ValidationError).
+// mergeViolations returns the configuration for the next sibling evaluator,
+// or nil to stop. Only the new violations count against this evaluator's
+// remaining limit. The parent's configuration stays unchanged.
+func mergeViolations(dst, src error, cfg *validationConfig) (*validationConfig, error) {
+	if src == nil {
+		return cfg, dst
+	}
+	return mergeErrors(dst, src, cfg)
+}
+
+// Keep the success path in mergeViolations small enough to inline.
 //
 //nolint:errorlint
-func mergeViolations(dst, src error, cfg *validationConfig) (ok bool, err error) {
-	if src == nil {
-		return true, dst
-	}
-
-	srcValErrs, ok := src.(*ValidationError)
+func mergeErrors(dst, src error, cfg *validationConfig) (next *validationConfig, err error) {
+	incoming, ok := src.(*ValidationError)
 	if !ok {
-		return false, src
+		return nil, src
 	}
 
-	if dst == nil {
-		return !(cfg.failFast && len(srcValErrs.Violations) > 0), src
+	err = src
+	if dst != nil {
+		existing, ok := dst.(*ValidationError)
+		if !ok {
+			return nil, dst
+		}
+		existing.Violations = append(existing.Violations, incoming.Violations...)
+		err = dst
 	}
-
-	dstValErrs, ok := dst.(*ValidationError)
-	if !ok {
-		// what should we do here?
-		return false, dst
+	if cfg.maxViolations <= 0 {
+		return cfg, err
 	}
-
-	dstValErrs.Violations = append(dstValErrs.Violations, srcValErrs.Violations...)
-	return !(cfg.failFast && len(dstValErrs.Violations) > 0), dst
+	if len(incoming.Violations) >= cfg.maxViolations {
+		return nil, err
+	}
+	next = cfg.clone()
+	next.maxViolations -= len(incoming.Violations)
+	return next, err
 }
 
 // fieldPathElement returns a buf.validate.FieldPathElement that corresponds to
