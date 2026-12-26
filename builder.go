@@ -238,6 +238,10 @@ func (bldr *builder) processFields(
 	cache messageCache,
 ) {
 	fields := desc.Fields()
+	// Consecutive members of a oneof share one evaluator that validates only
+	// the member that is set. A member that must be evaluated even when unset
+	// ends the run, so every violation keeps its position.
+	var members *oneofMembers
 	for i := range fields.Len() {
 		fdesc := fields.Get(i)
 		fieldRules, _ := ResolveFieldRules(fdesc)
@@ -245,7 +249,20 @@ func (bldr *builder) processFields(
 		if err != nil {
 			fldEval.Err = err
 		}
-		msgEval.AppendNested(fldEval)
+		oneof := fdesc.ContainingOneof()
+		if oneof == nil || oneof.IsSynthetic() || fldEval.Required || fldEval.Err != nil {
+			members = nil
+			msgEval.AppendNested(fldEval)
+			continue
+		}
+		if fldEval.Tautology() {
+			continue
+		}
+		if members == nil || members.Descriptor != oneof {
+			members = &oneofMembers{Descriptor: oneof, ByNumber: map[protoreflect.FieldNumber]*field{}}
+			msgEval.AppendNested(members)
+		}
+		members.append(fldEval)
 	}
 }
 

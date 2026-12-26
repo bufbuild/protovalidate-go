@@ -56,6 +56,10 @@ func BenchmarkComplexSchema(b *testing.B) {
 	benchSuccess(b, &pb.BenchComplexSchema{})
 }
 
+func BenchmarkOneof(b *testing.B) {
+	benchSuccess(b, &pb.BenchOneof{})
+}
+
 func BenchmarkInt32GT(b *testing.B) {
 	benchSuccess(b, &pb.BenchGT{})
 }
@@ -106,6 +110,11 @@ func TestInt32GT(t *testing.T) {
 func TestComplexSchema(t *testing.T) {
 	t.Parallel()
 	testSuccess(t, &pb.BenchComplexSchema{})
+}
+
+func TestOneof(t *testing.T) {
+	t.Parallel()
+	testSuccess(t, &pb.BenchOneof{})
 }
 
 func TestMap(t *testing.T) {
