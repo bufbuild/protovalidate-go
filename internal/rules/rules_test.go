@@ -48,3 +48,21 @@ func TestIsHostAndPort(t *testing.T) {
 	require.False(t, IsHostAndPort("example.com:080", false))
 	require.False(t, IsHostAndPort("example.com:00", false))
 }
+
+func TestIsIPAndPrefixRejectTrailingSingleColon(t *testing.T) {
+	t.Parallel()
+	// A single colon is a separator and must be followed by another piece;
+	// it cannot directly precede a zone ID or a prefix length.
+	require.False(t, IsIP("fe80::1:%en1", 6))
+	require.False(t, IsIP("1::2:%en1", 6))
+	require.False(t, IsIP("1:2:3:4:5:6:7:8:%en1", 6))
+	require.False(t, IsIPPrefix("1::2:/64", 6, false))
+	require.False(t, IsIPPrefix("1:2:3:4:5:6:7:8:/64", 6, false))
+
+	// Valid forms around the same code paths still pass.
+	require.True(t, IsIP("fe80::1%en1", 6))
+	require.True(t, IsIP("1::%en1", 6))
+	require.True(t, IsIP("::%en1", 6))
+	require.True(t, IsIPPrefix("1::2/64", 6, false))
+	require.True(t, IsIP("::ffff:192.168.1.1", 6))
+}

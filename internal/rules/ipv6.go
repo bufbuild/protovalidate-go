@@ -135,6 +135,11 @@ func (i *ipv6) prefixLength() bool {
 
 // addressPart stores the dotted notation for right-most 32 bits in dottedRaw / dottedAddr if found.
 func (i *ipv6) addressPart() bool {
+	// afterSingleColon reports whether the last token consumed was a single
+	// colon separator, which must be followed by another piece. It prevents
+	// forms like "1::2:%en1" and "1::2:/64", where the separator directly
+	// precedes the zone ID or prefix length.
+	afterSingleColon := false
 	for i.index < len(i.str) {
 		// dotted notation for right-most 32 bits, e.g. 0:0:0:0:0:ffff:192.1.56.10
 		if (i.doubleColonSeen || len(i.pieces) == 6) && i.dotted() {
@@ -150,6 +155,7 @@ func (i *ipv6) addressPart() bool {
 			return false
 		}
 		if ok {
+			afterSingleColon = false
 			continue
 		}
 		if i.take(':') { //nolint:nestif
@@ -158,6 +164,7 @@ func (i *ipv6) addressPart() bool {
 					return false
 				}
 				i.doubleColonSeen = true
+				afterSingleColon = false
 				i.doubleColonAt = len(i.pieces)
 				if i.take(':') {
 					return false
@@ -165,8 +172,13 @@ func (i *ipv6) addressPart() bool {
 			} else if i.index == 1 || i.index == len(i.str) {
 				// invalid - string cannot start or end on single colon
 				return false
+			} else {
+				afterSingleColon = true
 			}
 			continue
+		}
+		if afterSingleColon {
+			return false
 		}
 		if i.str[i.index] == '%' && !i.zoneID() {
 			return false
