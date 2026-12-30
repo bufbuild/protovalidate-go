@@ -73,6 +73,10 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 		ext.Strings(ext.StringsValidateFormatCalls(true)),
 		cel.Variable("now", cel.TimestampType),
 		cel.Function("unique",
+			cel.FunctionDocs(
+				"test whether the items in a list are all unique; supports lists of",
+				"bool, int, uint, double, string, and bytes",
+			),
 			l.uniqueMemberOverload(cel.BoolType, l.uniqueScalar),
 			l.uniqueMemberOverload(cel.IntType, l.uniqueScalar),
 			l.uniqueMemberOverload(cel.UintType, l.uniqueScalar),
@@ -81,6 +85,7 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			l.uniqueMemberOverload(cel.BytesType, l.uniqueBytes),
 		),
 		cel.Function("getField",
+			cel.FunctionDocs("get the value of the named field of a message"),
 			cel.Overload(
 				"get_field_any_string",
 				[]*cel.Type{cel.DynType, cel.StringType},
@@ -99,6 +104,7 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			),
 		),
 		cel.Function("isNan",
+			cel.FunctionDocs("test whether a double is NaN"),
 			cel.MemberOverload(
 				"double_is_nan_bool",
 				[]*cel.Type{cel.DoubleType},
@@ -113,6 +119,11 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			),
 		),
 		cel.Function("isInf",
+			cel.FunctionDocs(
+				"test whether a double is infinite. With an int argument, test for",
+				"positive infinity if it is positive, negative infinity if it is",
+				"negative, and either if it is zero",
+			),
 			cel.MemberOverload(
 				"double_is_inf_bool",
 				[]*cel.Type{cel.DoubleType},
@@ -143,6 +154,7 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			),
 		),
 		cel.Function("isHostname",
+			cel.FunctionDocs("test whether a string is a valid hostname, such as `foo.example.com`"),
 			cel.MemberOverload(
 				"string_is_hostname_bool",
 				[]*cel.Type{cel.StringType},
@@ -157,6 +169,10 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			),
 		),
 		cel.Function("isEmail",
+			cel.FunctionDocs(
+				"test whether a string is a valid email address, as defined by the",
+				"HTML standard",
+			),
 			cel.MemberOverload(
 				"string_is_email_bool",
 				[]*cel.Type{cel.StringType},
@@ -171,6 +187,11 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			),
 		),
 		cel.Function("isIp",
+			cel.FunctionDocs(
+				"test whether a string is a valid IPv4 or IPv6 address. With an int",
+				"argument, require that IP version: 4 or 6, or 0 for either; any other",
+				"version returns false",
+			),
 			cel.MemberOverload(
 				"string_is_ip_bool",
 				[]*cel.Type{cel.StringType},
@@ -197,6 +218,13 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 				})),
 		),
 		cel.Function("isIpPrefix",
+			cel.FunctionDocs(
+				"test whether a string is a valid IP address with a prefix length,",
+				"such as `192.168.1.0/24`. With an int argument, require that IP",
+				"version: 4 or 6, or 0 for either; any other version returns false.",
+				"With a bool argument of true, also require the host bits to be",
+				"zero, so the string is a network address",
+			),
 			cel.MemberOverload(
 				"string_is_ip_prefix_bool",
 				[]*cel.Type{cel.StringType},
@@ -247,6 +275,7 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 				})),
 		),
 		cel.Function("isUri",
+			cel.FunctionDocs("test whether a string is a valid absolute URI, as defined by RFC 3986"),
 			cel.MemberOverload(
 				"string_is_uri_bool",
 				[]*cel.Type{cel.StringType},
@@ -261,6 +290,10 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			),
 		),
 		cel.Function("isUriRef",
+			cel.FunctionDocs(
+				"test whether a string is a valid URI or relative reference, as",
+				"defined by RFC 3986",
+			),
 			cel.MemberOverload(
 				"string_is_uri_ref_bool",
 				[]*cel.Type{cel.StringType},
@@ -362,6 +395,12 @@ func (l *library) CompileOptions() []cel.EnvOption { //nolint:funlen,gocyclo
 			),
 		),
 		cel.Function("isHostAndPort",
+			cel.FunctionDocs(
+				"test whether a string is a valid host and port pair, such as",
+				"`example.com:8080` or `[::1]:80`. The host is a hostname, an IPv4",
+				"address, or a bracketed IPv6 address. If the argument is true, the",
+				"port is required; otherwise it is optional",
+			),
 			cel.MemberOverload("string_bool_is_host_and_port_bool",
 				[]*cel.Type{cel.StringType, cel.BoolType}, cel.BoolType,
 				cel.BinaryBinding(func(lhs ref.Val, rhs ref.Val) ref.Val {
